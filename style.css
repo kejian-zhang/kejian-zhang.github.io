@@ -131,14 +131,12 @@ canvas{display:block;width:100%;height:min(30rem,62vh)}
   .note{grid-template-columns:1fr;gap:.8rem}
   .set #about{min-height:0}
 }
-@media (max-width:46rem){
-  html{scroll-padding-top:6.4rem}
-  .bar>div{flex-wrap:wrap;gap:0 1.1rem;padding-top:.35rem}
-  .bar>div>a:not(.me){order:2}
-  .bar>div::after{content:"";order:1;flex-basis:100%}
-}
 @media (max-width:40rem){
   main,.bar>div,footer{padding-left:1.15rem;padding-right:1.15rem}
+  .bar>div{gap:.85rem;font-size:.9rem}
+  .bar .me{display:none}
+  .bar #lang{margin-left:auto;margin-right:-.7rem}
+  section#about{margin-top:2rem}
   h1{font-size:1.85rem}
   .sub h1{font-size:1.6rem}
   .topics{grid-template-columns:1fr;gap:.1rem}
