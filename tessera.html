@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TESSERA | Interactive Simulation</title>
 <meta name="description" content="Interactive simulation for TESSERA: predicting how well a large LLM multi-agent system works from small runs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TESSERA | Interactive Simulation">
+<meta property="og:description" content="Interactive simulation for TESSERA: predicting how well a large LLM multi-agent system works from small runs.">
+<meta property="og:url" content="https://kejian-zhang.github.io/tessera.html">
+<meta property="og:image" content="https://kejian-zhang.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small group of agents next to a large one">
+<meta name="twitter:card" content="summary_large_image">
 <script>
 {const r=document.documentElement,q=new URLSearchParams(location.search).get("lang");if(q==="zh"||q==="en")localStorage.lang=q;
 if(localStorage.lang==="zh"){r.dataset.lang="zh";r.lang="zh-CN";document.title=document.title.replace("Interactive Simulation","交互模拟")}}
@@ -12,7 +21,7 @@ document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers
 <link rel="icon" href="favicon.ico?v=2" sizes="32x32">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body class="wide">
 <nav class="bar" aria-label="Main"><div>
@@ -40,9 +49,10 @@ document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers
       <div id="designs"></div>
     </fieldset>
     <p id="about"></p>
-    <div class="n"><label for="s"><span lang="en">Agents in the system</span><span lang="zh">智能体数量</span></label><output id="o" for="s">64</output></div>
-    <input id="s" type="range" min="0" max="6" step="1" value="2">
+    <div class="n"><label for="s"><span lang="en">Agents in the system</span><span lang="zh">智能体数量</span></label><output id="o" for="s">256</output></div>
+    <input id="s" type="range" min="0" max="6" step="1" value="4">
     <p class="hint"><span lang="en">Bars: success rate with the real LLM.</span><span lang="zh">条形：真实大语言模型运行的成功率。</span> <span id="tickkey"><span lang="en">Ticks: TESSERA's prediction.</span><span lang="zh">竖线：TESSERA 的预测。</span></span></p>
+    <p class="flip"><span lang="en">The ranking can flip as the system grows. With 64 agents, Broadcast (55.0%) beats Collaborative Prompting (41.7%). With 256, it falls behind (17.1% against 22.9%).</span><span lang="zh">排名会随规模反转：64 个智能体时，Broadcast（55.0%）优于 Collaborative Prompting（41.7%）；256 个时则落后（17.1% 对 22.9%）。</span></p>
   </div>
   <div class="run">
     <canvas id="net" role="img" aria-label="The network of agents, with the agent that starts the task in the middle and all others on rings by their distance from it. The run is described in the text below."></canvas>
@@ -72,7 +82,7 @@ document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers
 document.getElementById("lang").addEventListener("click",()=>{const r=document.documentElement,z=r.dataset.lang!=="zh";localStorage.lang=r.dataset.lang=z?"zh":"en";r.lang=z?"zh-CN":"en";document.title=z?document.title.replace("Interactive Simulation","交互模拟"):document.title.replace("交互模拟","Interactive Simulation")});
 document.getElementById("theme").addEventListener("click",()=>{const r=document.documentElement;localStorage.theme=r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";dispatchEvent(new Event("theme"))});
 </script>
-<script src="tessera-runs.js?v=6"></script>
-<script src="tessera.js?v=6"></script>
+<script src="tessera-runs.js?v=7"></script>
+<script src="tessera.js?v=7"></script>
 </body>
 </html>

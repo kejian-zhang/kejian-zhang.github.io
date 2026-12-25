@@ -60,7 +60,7 @@ const DESIGNS=[
 const FIELD_EN=["computer science","mathematics","physics","biology","chemistry","economics","medicine","geography"],FIELD_ZH=["计算机","数学","物理","生物","化学","经济","医学","地理"];
 const $=id=>document.getElementById(id),both=(en,zh)=>`<span lang="en">${en}</span><span lang="zh">${zh}</span>`,still=matchMedia("(prefers-reduced-motion:reduce)");
 const cv=$("net"),cx=cv.getContext("2d");
-let size=2,design="collab",W,T,task=0,plain=0,F=[],at=0,playing=false,speed=1,raf=0,last=0,P=[],K=0,edgeR=[];
+let size=4,design="collab",W,T,task=10,plain=10,F=[],at=0,playing=false,speed=1,raf=0,last=0,P=[],K=0,edgeR=[];
 
 /* ---- layout: the entry agent in the middle, all others on rings by their distance from it ---- */
 function layout(){
