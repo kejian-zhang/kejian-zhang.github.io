@@ -74,10 +74,6 @@ h3{font:600 1rem/1.4 var(--sans);color:var(--soft);margin:2rem 0 1rem}
 .w b{color:var(--ink);font-weight:600}
 .v{display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.93rem;color:var(--soft)}
 .v .acc{color:var(--ink);font-weight:600}
-.v button{color:var(--link)}.v button:hover{text-decoration:underline;text-underline-offset:.2em}
-.bib{position:relative;margin:.6rem 0 0}
-.bib pre{margin:0;padding:.85rem 1rem;padding-right:4.5rem;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border-radius:8px;font:.82rem/1.55 Consolas,Menlo,monospace}
-.bib button{position:absolute;top:.5rem;right:.5rem;padding:.15rem .65rem;font-size:.82rem;background:var(--paper);border:1px solid var(--line);border-radius:6px}
 [hidden]{display:none!important}
 sup{line-height:0;font-size:.72em}
 .nb{white-space:nowrap}
