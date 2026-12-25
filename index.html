@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kejian Zhang</title>
+<meta name="description" content="Kejian Zhang, Ph.D. student in Statistics and Data Science at the National University of Singapore. LLM multi-agent systems and incomplete multi-source data.">
+<style>
+:root{
+  --paper:#fbfcfd; --ink:#1b2430; --soft:#5a6270; --line:#d5dbe3; --navy:#1f3a5f; --cell:#c3d0e0;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#12171e;--ink:#e3e8ee;--soft:#9aa5b3;--line:#2c3541;--navy:#9dbde6;--cell:#33475f}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.62 var(--serif)}
+main{max-width:47rem;margin:0 auto;padding:4.5rem 1.5rem 4rem}
+a{color:var(--navy);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:2px}
+header{display:grid;grid-template-columns:1fr 9rem;gap:2.5rem;align-items:start}
+h1{font:600 2.35rem/1.15 var(--serif);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.role{margin:.55rem 0 0;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;margin:1.1rem 0 0;padding:0;list-style:none;font:.95rem/1.5 var(--sans)}
+/* the picture: a data matrix with blocks missing, as in the block-wise missingness papers; replace with a photo */
+.portrait{width:100%;height:auto;display:block}
+.portrait rect{fill:var(--cell)}
+.portrait rect.m{fill:none;stroke:var(--line);stroke-width:1}
+section{margin-top:3rem}
+h2{font:600 1rem/1.3 var(--sans);color:var(--navy);margin:0 0 1rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+h3{font:600 .95rem/1.3 var(--sans);margin:1.8rem 0 .7rem}
+p{margin:0 0 1rem}
+.key{font:.88rem/1.5 var(--sans);color:var(--soft);margin:0}
+ol.pubs{margin:0;padding:0;list-style:none}
+ol.pubs li{margin:0 0 1.35rem}
+.t{font-weight:600;display:block;text-wrap:pretty}
+.a{display:block;color:var(--soft)}
+.a b{color:var(--ink);font-weight:600}
+.v{display:block}
+.v a{font:.9rem var(--sans);margin-left:.5rem}
+sup{line-height:0;font-size:.72em}
+dl{display:grid;grid-template-columns:7.5rem 1fr;gap:.45rem 1.25rem;margin:0}
+dt{color:var(--soft);font-variant-numeric:tabular-nums lining-nums}
+dd{margin:0;min-width:0}
+footer{margin-top:3.5rem;padding-top:1rem;border-top:1px solid var(--line);font:.85rem var(--sans);color:var(--soft)}
+@media (max-width:36rem){
+  main{padding:2.5rem 1.25rem 3rem}
+  header{grid-template-columns:1fr;gap:1.5rem}
+  .portrait{width:7rem;order:-1}
+  h1{font-size:2rem}
+  dl{grid-template-columns:1fr;gap:0}
+  dd{margin-bottom:.8rem}
+}
+@media print{main{padding:0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>Kejian Zhang</h1>
+    <p class="role">Ph.D. student, Department of Statistics and Data Science<br>National University of Singapore</p>
+    <ul class="links">
+      <li><a href="mailto:kejianzhang@u.nus.edu">kejianzhang@u.nus.edu</a></li>
+      <li><a href="KejianZhang_CV.pdf">CV</a></li>
+      <li><a href="https://www.linkedin.com/in/kejian-zhang-41151a317/">LinkedIn</a></li>
+    </ul>
+  </div>
+  <svg class="portrait" viewBox="0 0 120 120" role="img" aria-label="A data matrix with blocks of entries missing"><g id="m"></g></svg>
+</header>
+
+<section>
+  <h2>About</h2>
+  <p>I am a Ph.D. student advised by <a href="https://doudouzhou.github.io/">Doudou Zhou</a>. Before that I received an M.S. in Statistics from NUS and a B.S. in Physics from Fudan University.</p>
+  <p>I work on two topics. The first is <strong>LLM multi-agent systems</strong>: how to predict the performance of a system with a thousand agents from runs with a few dozen, and how to guide agents that organize themselves with a latent space model. The second is <strong>incomplete multi-source data</strong>: hypothesis testing and prediction when entire blocks of variables are missing across sources, motivated by healthcare studies.</p>
+</section>
+
+<section>
+  <h2>Publications</h2>
+  <p class="key"><sup>*</sup> Alphabetical order &emsp; <sup>#</sup> Equal contribution</p>
+  <h3>Theory</h3>
+  <ol class="pubs">
+    <li><span class="t">Pattern-Calibrated Multimodal Prediction under Blockwise Missingness</span>
+      <span class="a">Junhan Yu<sup>*</sup>, <b>Kejian Zhang</b><sup>*</sup>, Doudou Zhou<sup>*</sup>, Guojun Zhu<sup>*</sup></span>
+      <span class="v">Preprint, 2026 <a href="https://arxiv.org/abs/2607.01821">arXiv</a></span></li>
+    <li><span class="t">Two-Sample Testing with Block-Wise Missingness in Multi-Source Data</span>
+      <span class="a"><b>Kejian Zhang</b>, Muxuan Liang, Robert Maile, Doudou Zhou</span>
+      <span class="v">Preprint, 2025 <a href="https://arxiv.org/abs/2508.17411">arXiv</a></span></li>
+  </ol>
+  <h3>Methodology</h3>
+  <ol class="pubs">
+    <li><span class="t">TESSERA: Thrifty Evaluation of Scaled-up Multi-Agent Systems via Estimated Responses of Agents</span>
+      <span class="a"><b>Kejian Zhang</b><sup>#</sup>, Zhi Zhang<sup>#</sup>, Guojun Zhu<sup>#</sup>, Doudou Zhou</span>
+      <span class="v">Preprint, 2026</span></li>
+    <li><span class="t">AgentCue: Statistical Summaries for Guiding Decentralized Multi-Agent Self-Organization</span>
+      <span class="a">Guojun Zhu, Xinyou Chen, <b>Kejian Zhang</b>, Sanguo Zhang, Zhi Zhang, Doudou Zhou</span>
+      <span class="v">Preprint, 2026 <a href="https://arxiv.org/abs/2610.16621">arXiv</a></span></li>
+    <li><span class="t">From Hawkes Processes to Attention: Time-Modulated Mechanisms for Event Sequences</span>
+      <span class="a">Xinzi Tan, <b>Kejian Zhang</b>, Junhan Yu, Doudou Zhou</span>
+      <span class="v">AISTATS 2026 <a href="https://arxiv.org/abs/2601.09220">arXiv</a></span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <dl>
+    <dt>2025 – now</dt><dd>Ph.D. in Statistics and Data Science, National University of Singapore</dd>
+    <dt>2024 – 2025</dt><dd>M.S. in Statistics, National University of Singapore</dd>
+    <dt>2020 – 2024</dt><dd>B.S. in Physics, Fudan University</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Teaching and awards</h2>
+  <dl>
+    <dt>2025 – now</dt><dd>Teaching assistant at NUS for natural language processing courses: DSA4213 (Fall 2025, Fall 2026) and ST5230 (Spring 2026)</dd>
+    <dt>2025 – now</dt><dd>NUS Research Scholarship</dd>
+  </dl>
+</section>
+
+<footer>Last updated December 2026</footer>
+</main>
+<script>
+// rows are subjects, columns are variables from three sources; "." marks a missing block
+const R=["111111111","111111111","11111....","11111....","111..1111","111..1111","...111111","...111111","111......"];
+const g=document.getElementById("m"),s=12.4,p=4.2;
+R.forEach((r,i)=>[...r].forEach((c,j)=>{
+  const e=document.createElementNS("http://www.w3.org/2000/svg","rect");
+  e.setAttribute("x",p+j*s);e.setAttribute("y",p+i*s);e.setAttribute("width",10.4);e.setAttribute("height",10.4);
+  if(c==="."){e.setAttribute("class","m")}
+  g.appendChild(e);
+}));
+</script>
+</body>
+</html>
