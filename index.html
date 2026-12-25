@@ -29,6 +29,10 @@ h1{font:600 3.3rem/1.05 var(--serif);margin:0;letter-spacing:-.022em}
 .role{margin:.9rem 0 0;color:var(--soft)}
 .links{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin:1rem 0 1.9rem;padding:0;list-style:none;font:.95rem/1.6 var(--sans)}
 p{margin:0 0 1rem;max-width:36rem}
+.ri{margin:1.8rem 0 .5rem}
+.ints{margin:0;padding:0 0 0 1.15rem;max-width:36rem}
+.ints li{margin:.2rem 0}
+.ints li::marker{color:var(--a)}
 /* interactive figure */
 figure{margin:0;background:var(--panel);border-radius:10px;padding:1.1rem 1.2rem 1.2rem;font-family:var(--sans)}
 canvas{display:block;width:100%;aspect-ratio:1/.82}
@@ -83,16 +87,21 @@ dd{margin:0}
       <li><a href="https://scholar.google.com/citations?user=I1EjaxIAAAAJ&amp;hl=en">Google Scholar</a></li>
       <li><a href="https://www.linkedin.com/in/kejian-zhang-41151a317/">LinkedIn</a></li>
     </ul>
-    <p>I study what happens to teams of LLM agents when they grow. Running a thousand agents is expensive, so I look for ways to predict from a few dozen how well a larger system will work, and for statistical models that help agents organize themselves.</p>
-    <p>I also work on data that arrive incomplete: testing and prediction when entire blocks of variables are missing from some sources, a common situation in healthcare studies.</p>
-    <p>My advisor is <a href="https://doudouzhou.github.io/">Doudou Zhou</a>. I came to statistics from physics, with a B.S. from Fudan University and an M.S. from NUS.</p>
+    <p>I am a Ph.D. student in the Department of Statistics and Data Science at the National University of Singapore, advised by <a href="https://doudouzhou.github.io/">Doudou Zhou</a>. I joined his group in 2024, during my M.S. in Statistics at NUS, and started the Ph.D. in 2025. I am also a teaching assistant for the department’s courses on natural language processing.</p>
+    <p>Before that I studied physics at Fudan University, where I received my B.S. in 2024. My undergraduate thesis was in computational nuclear physics: in the group of <a href="https://scholar.google.com/citations?user=yk0MnRQAAAAJ">Meiyue Shao</a>, I worked on a C code that generates the Hamiltonian matrices of atomic nuclei for large-scale eigensolvers.</p>
+    <h2 class="ri">Research interests</h2>
+    <ul class="ints">
+      <li>LLM multi-agent systems and their evaluation at scale</li>
+      <li>Incomplete multi-source and multimodal data</li>
+      <li>AI for real-time strategy games</li>
+    </ul>
   </div>
   <figure>
     <canvas id="net" role="img" aria-label="A network of agents that grows with the slider. One agent and its direct neighbors are highlighted."></canvas>
     <div class="n"><label for="s">Agents in the system</label><output id="o" for="s">64</output></div>
     <input id="s" type="range" min="0" max="6" step="1" value="2" aria-describedby="cap">
     <svg id="chart" viewBox="0 0 360 172" role="img" aria-label="Success rate against number of agents for two ways of coordinating agents. Warmup falls from 96.5% at 16 agents to 6.3% at 1024, Collaborative Prompting from 64.4% to 9.9%. They cross between 64 and 128 agents."></svg>
-    <figcaption id="cap">Drag to add agents. Warmup wins in a small system and loses in a large one. Circles are what <a href="#tessera">TESSERA</a> predicts from runs with 16 to 64 agents; lines are the real runs. This works because an agent (dark) reads only what is around it, however large the system.</figcaption>
+    <figcaption id="cap">Drag to add agents. Warmup wins in a small system and loses in a large one. Circles are what <a href="#tessera">TESSERA</a> predicts from runs with 16 to 64 agents; lines are the real runs. This works because an agent (highlighted) reads only what is around it, however large the system.</figcaption>
   </figure>
 </header>
 
