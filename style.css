@@ -59,7 +59,10 @@ h3{font:600 1rem/1.4 var(--sans);color:var(--soft);margin:2rem 0 1rem}
 .dated{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:.55rem 1.2rem;margin:0}
 .dated dt{color:var(--soft);font-variant-numeric:tabular-nums}
 .dated dd{margin:0}
-.dated .more{grid-column:2;margin-top:-.3rem}
+.courses{margin:0;padding:0;list-style:none}
+.courses li{margin:0 0 .8rem}
+.courses b{font-weight:600}
+.courses span{display:block;color:var(--soft);font-size:.95rem}
 
 /* publications */
 .tools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
