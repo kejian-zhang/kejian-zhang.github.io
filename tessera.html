@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TESSERA | Kejian Zhang</title>
 <meta name="description" content="Interactive figure for TESSERA: predicting how well a large LLM multi-agent system works from small runs.">
-<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")</script>
+<script>
+{const r=document.documentElement,q=new URLSearchParams(location.search).get("lang");if(q==="zh"||q==="en")localStorage.lang=q;
+if(localStorage.lang==="zh"){r.dataset.lang="zh";r.lang="zh-CN"}}
+document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")</script>
 <link rel="icon" href="favicon.ico?v=2" sizes="32x32">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -14,29 +17,31 @@
 <body>
 <nav class="bar" aria-label="Main"><div>
   <a class="me" href="./">Kejian Zhang</a>
-  <a href="./#about">About</a>
-  <a href="./#news">News</a>
-  <a href="./#papers">Papers</a>
-  <a href="./#teaching">Teaching</a>
-  <a href="KejianZhang_CV.pdf" target="_blank" rel="noopener">CV</a>
+  <a href="./#about"><span lang="en">About</span><span lang="zh">关于</span></a>
+  <a href="./#news"><span lang="en">News</span><span lang="zh">动态</span></a>
+  <a href="./#papers"><span lang="en">Papers</span><span lang="zh">论文</span></a>
+  <a href="./#teaching"><span lang="en">Teaching</span><span lang="zh">教学</span></a>
+  <a href="KejianZhang_CV.pdf" target="_blank" rel="noopener"><span lang="en">CV</span><span lang="zh">简历</span></a>
+  <button id="lang" type="button"><span lang="en" aria-label="切换到中文">中文</span><span lang="zh" aria-label="Switch to English">EN</span></button>
   <button id="theme" aria-label="Switch between light and dark"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
 </div></nav>
 <main class="sub">
 <h1>TESSERA: Thrifty Evaluation of <span class="nb">Scaled-up</span> <span class="nb">Multi-Agent</span> Systems via Estimated Responses of Agents</h1>
-<p class="role">Kejian Zhang<sup>#</sup>, Zhi Zhang<sup>#</sup>, Guojun Zhu<sup>#</sup>, Doudou Zhou<br><span class="key"><sup>#</sup> Equal contribution</span></p>
-<p class="lead">The best way to coordinate a team of LLM agents can change as the team grows, and trying every way with a thousand agents is expensive. TESSERA records how single agents decide in small runs, fits a rule to those decisions, and replays the large system with the rule in place of the LLM.</p>
+<p class="role">Kejian Zhang<sup>#</sup>, Zhi Zhang<sup>#</sup>, Guojun Zhu<sup>#</sup>, Doudou Zhou<br><span class="key"><sup>#</sup> <span lang="en">Equal contribution</span><span lang="zh">同等贡献</span></span></p>
+<p class="lead"><span lang="en">The best way to coordinate a team of LLM agents can change as the team grows, and trying every way with a thousand agents is expensive. TESSERA records how single agents decide in small runs, fits a rule to those decisions, and replays the large system with the rule in place of the LLM.</span><span lang="zh">协调一群 LLM 智能体的最佳方式，可能会随规模扩大而改变，而用上千个智能体逐一尝试代价很高。TESSERA 在小规模运行中记录单个智能体如何做决定，据此拟合出一条规则，再用这条规则代替 LLM，重放大规模系统。</span></p>
 <figure>
-  <div class="n"><label for="s">Agents in the system</label><output id="o" for="s">64</output></div>
+  <div class="n"><label for="s"><span lang="en">Agents in the system</span><span lang="zh">系统中的智能体数量</span></label><output id="o" for="s">64</output></div>
   <input id="s" type="range" min="0" max="6" step="1" value="2" aria-describedby="cap">
   <div class="demo">
     <canvas id="net" role="img" aria-label="A network of agents that grows with the slider. One agent and its direct neighbors are highlighted."></canvas>
     <svg id="chart" viewBox="0 -8 360 180" role="img" aria-label="Success rate against number of agents for two ways of coordinating agents. Warmup falls from 96.5% at 16 agents to 6.3% at 1024, Collaborative Prompting from 64.4% to 9.9%. They cross between 64 and 128 agents."></svg>
   </div>
-  <figcaption id="cap">Drag to add agents. Warmup wins in a small system and loses in a large one. Lines are real runs on DecArena; circles are what TESSERA predicts from runs with 16 to 64 agents. This works because an agent (highlighted) reads only what is around it, however large the system. The network is an illustration.</figcaption>
+  <figcaption id="cap"><span lang="en">Drag to add agents. Warmup wins in a small system and loses in a large one. Lines are real runs on DecArena; circles are what TESSERA predicts from runs with 16 to 64 agents. This works because an agent (highlighted) reads only what is around it, however large the system. The network is an illustration.</span><span lang="zh">拖动滑块增加智能体。Warmup 在小系统中领先，在大系统中落后。折线是 DecArena 上的真实运行结果，圆圈是 TESSERA 根据 16 到 64 个智能体的运行做出的预测。之所以能够预测，是因为无论系统多大，每个智能体（如高亮的那个）只能读到自己周围的信息。网络图仅为示意。</span></figcaption>
 </figure>
 </main>
-<footer><a href="./">Back to homepage</a></footer>
+<footer><a href="./"><span lang="en">Back to homepage</span><span lang="zh">返回主页</span></a></footer>
 <script>
+document.getElementById("lang").addEventListener("click",()=>{const r=document.documentElement,z=r.dataset.lang!=="zh";localStorage.lang=r.dataset.lang=z?"zh":"en";r.lang=z?"zh-CN":"en"});
 document.getElementById("theme").addEventListener("click",()=>{const r=document.documentElement;localStorage.theme=r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";dispatchEvent(new Event("theme"))});
 const NS="http://www.w3.org/2000/svg";
 const el=(p,t,a,s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;p.appendChild(e);return e};
@@ -83,7 +88,7 @@ for(const k of ["a","b"]){
   el(ch,"polyline",{points:REAL[k].map((v,i)=>x(i)+","+y(v)).join(" "),class:"s"+k,"stroke-width":2,"stroke-linejoin":"round"});
   PRED[k].forEach((v,i)=>el(ch,"circle",{cx:x(i+3),cy:y(v),r:4.2,class:"s"+k,"stroke-width":1.6}));
 }
-el(ch,"text",{x:34,y:7},"Success rate");
+el(ch,"text",{x:34,y:7,lang:"en"},"Success rate");el(ch,"text",{x:34,y:7,lang:"zh"},"成功率");
 el(ch,"text",{x:300,y:32,"text-anchor":"end",class:"la"},"Warmup");
 el(ch,"text",{x:300,y:48,"text-anchor":"end",class:"lb"},"Collaborative Prompting");
 const ta=el(ch,"text",{class:"la","text-anchor":"end",x:346,y:32}),tb=el(ch,"text",{class:"lb","text-anchor":"end",x:346,y:48});
