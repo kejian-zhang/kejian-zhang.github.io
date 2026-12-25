@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TESSERA | Kejian Zhang</title>
+<meta name="description" content="Interactive figure for TESSERA: predicting how well a large LLM multi-agent system works from small runs.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="sub">
+<p class="back"><a href="./">Back to homepage</a></p>
+<h1>TESSERA: Thrifty Evaluation of <span class="nb">Scaled-up</span> <span class="nb">Multi-Agent</span> Systems via Estimated Responses of Agents</h1>
+<p class="role">Kejian Zhang<sup>#</sup>, Zhi Zhang<sup>#</sup>, Guojun Zhu<sup>#</sup>, Doudou Zhou<br><span class="key"><sup>#</sup> Equal contribution</span></p>
+<p class="lead">The best way to coordinate a team of LLM agents can change as the team grows, and trying every way with a thousand agents is expensive. TESSERA records how single agents decide in small runs, fits a rule to those decisions, and replays the large system with the rule in place of the LLM.</p>
+<figure>
+  <div class="n"><label for="s">Agents in the system</label><output id="o" for="s">64</output></div>
+  <input id="s" type="range" min="0" max="6" step="1" value="2" aria-describedby="cap">
+  <div class="demo">
+    <canvas id="net" role="img" aria-label="A network of agents that grows with the slider. One agent and its direct neighbors are highlighted."></canvas>
+    <svg id="chart" viewBox="0 -8 360 180" role="img" aria-label="Success rate against number of agents for two ways of coordinating agents. Warmup falls from 96.5% at 16 agents to 6.3% at 1024, Collaborative Prompting from 64.4% to 9.9%. They cross between 64 and 128 agents."></svg>
+  </div>
+  <figcaption id="cap">Drag to add agents. Warmup wins in a small system and loses in a large one. Lines are real runs on DecArena; circles are what TESSERA predicts from runs with 16 to 64 agents. This works because an agent (highlighted) reads only what is around it, however large the system. The network is an illustration.</figcaption>
+</figure>
+</main>
+<script>
+const NS="http://www.w3.org/2000/svg";
+const el=(p,t,a,s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;p.appendChild(e);return e};
+
+/* ---- network: sunflower layout, each agent linked to its three nearest earlier agents (about six links each) ---- */
+const SIZES=[16,32,64,128,256,512,1024],G=Math.PI*(3-Math.sqrt(5)),P=[],L=[];
+for(let i=0;i<1024;i++){const r=Math.sqrt(i+.5);P.push([r*Math.cos(i*G),r*Math.sin(i*G)])}
+for(let i=1;i<1024;i++){const d=[];for(let j=0;j<i;j++)d.push([(P[i][0]-P[j][0])**2+(P[i][1]-P[j][1])**2,j]);
+  d.sort((a,b)=>a[0]-b[0]);d.slice(0,3).forEach(q=>L.push([q[1],i]))}
+const ME=4,cv=document.getElementById("net"),cx=cv.getContext("2d");
+let shown=64,raf=0;
+function draw(n){
+  shown=n;const w=cv.clientWidth,h=cv.clientHeight,q=window.devicePixelRatio||1;
+  if(cv.width!==Math.round(w*q)||cv.height!==Math.round(h*q)){cv.width=Math.round(w*q);cv.height=Math.round(h*q)}
+  const c=getComputedStyle(document.documentElement),V=k=>c.getPropertyValue(k).trim();
+  cx.setTransform(q,0,0,q,0,0);cx.clearRect(0,0,w,h);
+  const m=Math.floor(n),k=(Math.min(w,h)/2-9)/Math.sqrt(n+.5),X=i=>w/2+P[i][0]*k,Y=i=>h/2+P[i][1]*k;
+  const rad=Math.max(1.5,Math.min(5.5,k*.3)),near=new Set();
+  cx.lineWidth=Math.max(.5,Math.min(1.3,k*.09));cx.strokeStyle=V("--edge");cx.beginPath();
+  for(const [a,b] of L){if(b>=m)break;if(a===ME||b===ME){near.add(a===ME?b:a);continue}cx.moveTo(X(a),Y(a));cx.lineTo(X(b),Y(b))}
+  cx.stroke();
+  cx.fillStyle=V("--dot");for(let i=0;i<m;i++){if(i===ME||near.has(i))continue;cx.beginPath();cx.arc(X(i),Y(i),rad,0,7);cx.fill()}
+  cx.strokeStyle=cx.fillStyle=V("--ink");cx.lineWidth=Math.max(1.2,Math.min(2.2,k*.14));cx.beginPath();
+  near.forEach(i=>{cx.moveTo(X(ME),Y(ME));cx.lineTo(X(i),Y(i))});cx.stroke();
+  near.forEach(i=>{cx.beginPath();cx.arc(X(i),Y(i),rad,0,7);cx.fill()});
+  cx.beginPath();cx.arc(X(ME),Y(ME),rad*1.7,0,7);cx.fill();
+}
+function grow(to){
+  cancelAnimationFrame(raf);
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){draw(to);return}
+  const from=shown,t0=performance.now(),D=520;
+  const f=t=>{const u=Math.min(1,(t-t0)/D),e=1-(1-u)**3;draw(Math.exp(Math.log(from)+(Math.log(to)-Math.log(from))*e));if(u<1)raf=requestAnimationFrame(f);else draw(to)};
+  raf=requestAnimationFrame(f);
+}
+
+/* ---- chart: success rates on DecArena in %, from the TESSERA paper ---- */
+const REAL={a:[96.5,74.2,48.2,29.3,17.5,10.6,6.3],b:[64.4,52.8,41.7,33.1,22.9,15.1,9.9]};
+const PRED={a:[30.5,18.3,11.2,6.5],b:[34.9,24.6,15.3,8.6]};
+const ch=document.getElementById("chart"),x=i=>34+i*52,y=v=>146-v*1.32;
+[0,50,100].forEach(v=>{el(ch,"line",{x1:34,x2:346,y1:y(v),y2:y(v),stroke:"var(--line)"});el(ch,"text",{x:28,y:y(v)+4,"text-anchor":"end"},v+"%")});
+const cur=el(ch,"line",{y1:56,y2:y(0),stroke:"var(--soft)","stroke-width":1});
+SIZES.forEach((n,i)=>el(ch,"text",{x:x(i),y:164,"text-anchor":"middle"},n));
+for(const k of ["a","b"]){
+  el(ch,"polyline",{points:REAL[k].map((v,i)=>x(i)+","+y(v)).join(" "),class:"s"+k,"stroke-width":2,"stroke-linejoin":"round"});
+  PRED[k].forEach((v,i)=>el(ch,"circle",{cx:x(i+3),cy:y(v),r:4.2,class:"s"+k,"stroke-width":1.6}));
+}
+el(ch,"text",{x:34,y:7},"Success rate");
+el(ch,"text",{x:300,y:32,"text-anchor":"end",class:"la"},"Warmup");
+el(ch,"text",{x:300,y:48,"text-anchor":"end",class:"lb"},"Collaborative Prompting");
+const ta=el(ch,"text",{class:"la","text-anchor":"end",x:346,y:32}),tb=el(ch,"text",{class:"lb","text-anchor":"end",x:346,y:48});
+
+const s=document.getElementById("s"),o=document.getElementById("o");
+function set(){const i=+s.value;o.textContent=SIZES[i].toLocaleString("en");s.setAttribute("aria-valuetext",SIZES[i]+" agents");
+  cur.setAttribute("x1",x(i));cur.setAttribute("x2",x(i));ta.textContent=REAL.a[i].toFixed(1)+"%";tb.textContent=REAL.b[i].toFixed(1)+"%"}
+s.addEventListener("input",()=>{set();grow(SIZES[+s.value])});
+set();draw(SIZES[+s.value]);
+new ResizeObserver(()=>draw(shown)).observe(cv);
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>draw(shown));
+
+</script>
+</body>
+</html>

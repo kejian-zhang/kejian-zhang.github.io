@@ -5,104 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kejian Zhang</title>
 <meta name="description" content="Kejian Zhang, Ph.D. student in Statistics and Data Science at the National University of Singapore. LLM multi-agent systems and incomplete multi-source data.">
-<style>
-:root{
-  --paper:#fbfcfd; --panel:#eff3f8; --ink:#17202b; --soft:#566171; --line:#d3dae3;
-  --a:#1f5fa8; --b:#c2571a; --bt:#a94812; --dot:#93a9c4; --edge:#cfd9e5;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
-  --sans:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
-  color-scheme:light dark;
-}
-@media (prefers-color-scheme:dark){
-  :root{--paper:#12171e;--panel:#19212b;--ink:#e6ebf1;--soft:#9ba7b6;--line:#2d3743;
-    --a:#5b9bea;--b:#d9762f;--bt:#e68c4b;--dot:#5d7695;--edge:#2b394a}
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.62 var(--serif)}
-main{max-width:66rem;margin:0 auto;padding:4rem 2rem}
-a{color:var(--a);text-decoration-thickness:1px;text-underline-offset:.18em}
-a:hover{text-decoration-thickness:2px}
-a:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:4px;border-radius:3px}
-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25rem);gap:3.5rem;align-items:start}
-h1{font:600 3.3rem/1.05 var(--serif);margin:0;letter-spacing:-.022em}
-.role{margin:.9rem 0 0;color:var(--soft)}
-.links{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin:1rem 0 1.9rem;padding:0;list-style:none;font:.95rem/1.6 var(--sans)}
-p{margin:0 0 1rem;max-width:36rem}
-.ri{margin:1.8rem 0 .5rem}
-.ints{margin:0;padding:0 0 0 1.15rem;max-width:36rem}
-.ints li{margin:.2rem 0}
-.ints li::marker{color:var(--a)}
-/* interactive figure */
-figure{margin:0;background:var(--panel);border-radius:10px;padding:1.1rem 1.2rem 1.2rem;font-family:var(--sans)}
-canvas{display:block;width:100%;aspect-ratio:1/.82}
-.n{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;font-size:.9rem;color:var(--soft)}
-.n output{font:600 1.5rem/1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;margin:.55rem 0 .7rem;accent-color:var(--a);height:1.5rem;cursor:pointer}
-#chart{display:block;width:100%;height:auto;overflow:visible}
-#chart text{font:12px var(--sans);fill:var(--soft)}
-#chart .la{fill:var(--a);font-weight:600}#chart .lb{fill:var(--bt);font-weight:600}
-figcaption{font-size:.86rem;line-height:1.5;color:var(--soft);margin-top:.7rem}
-section{margin-top:4rem;display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:0 2.5rem;border-top:1px solid var(--line);padding-top:1.3rem}
-h2{font:600 1.25rem/1.35 var(--serif);margin:0}
-.key{font:.85rem/1.5 var(--sans);color:var(--soft);margin:.25rem 0 1.6rem}
-h3{font:600 .95rem/1.4 var(--sans);color:var(--soft);margin:2.2rem 0 1rem}
-h3:first-of-type{margin-top:0}
-ol{margin:0;padding:0;list-style:none}
-ol li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:1.4rem;margin:0 0 1.7rem;align-items:start}
-.th{width:100%;height:auto;display:block;background:var(--panel);border-radius:8px}
-.t{font-weight:600;font-size:1.12rem;line-height:1.38;display:block;text-wrap:pretty}
-.d{display:block;margin:.2rem 0 .25rem}
-.w{display:block;color:var(--soft);font-size:.98rem}
-.w b{color:var(--ink);font-weight:600}
-.v{display:block;font:.9rem/1.6 var(--sans);color:var(--soft)}
-.v a{margin-left:.6rem}
-sup{line-height:0;font-size:.72em}
-dl{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.5rem 1.4rem;margin:0}
-dt{color:var(--soft);font-variant-numeric:lining-nums tabular-nums}
-dd{margin:0}
-.fa{fill:var(--a)}.fb{fill:var(--b)}.fd{fill:var(--dot)}.sa{stroke:var(--a);fill:none}.sb{stroke:var(--b);fill:none}.se{stroke:var(--dot);fill:none}.sm{stroke:var(--dot);fill:none;opacity:.55}
-@media (max-width:58rem){
-  header{grid-template-columns:1fr;gap:2.2rem}
-  figure{max-width:32rem}
-  section{grid-template-columns:1fr;gap:1.1rem}
-}
-@media (max-width:34rem){
-  main{padding:2.4rem 1.25rem}
-  h1{font-size:2.6rem}
-  ol li{grid-template-columns:3.8rem minmax(0,1fr);gap:1rem}
-  dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:.8rem}
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
 <header>
-  <div>
-    <h1>Kejian Zhang</h1>
-    <p class="role">Ph.D. student in Statistics and Data Science<br>National University of Singapore</p>
-    <ul class="links">
-      <li><a href="mailto:kejianzhang@u.nus.edu">Email</a></li>
-      <li><a href="KejianZhang_CV.pdf">CV</a></li>
-      <li><a href="https://scholar.google.com/citations?user=I1EjaxIAAAAJ&amp;hl=en">Google Scholar</a></li>
-      <li><a href="https://www.linkedin.com/in/kejian-zhang-41151a317/">LinkedIn</a></li>
-    </ul>
-    <p>I am a Ph.D. student in the Department of Statistics and Data Science at the National University of Singapore, advised by <a href="https://doudouzhou.github.io/">Doudou Zhou</a>. I joined his group in 2024, during my M.S. in Statistics at NUS, and started the Ph.D. in 2025. I am also a teaching assistant for the department’s courses on natural language processing.</p>
-    <p>Before that I studied physics at Fudan University, where I received my B.S. in 2024. My undergraduate thesis was in computational nuclear physics: in the group of <a href="https://scholar.google.com/citations?user=yk0MnRQAAAAJ">Meiyue Shao</a>, I worked on a C code that generates the Hamiltonian matrices of atomic nuclei for large-scale eigensolvers.</p>
-    <h2 class="ri">Research interests</h2>
-    <ul class="ints">
-      <li>LLM multi-agent systems and their evaluation at scale</li>
-      <li>Incomplete multi-source and multimodal data</li>
-      <li>AI for real-time strategy games</li>
-    </ul>
+  <h1>Kejian Zhang</h1>
+  <p class="role">Ph.D. student in Statistics and Data Science<br>National University of Singapore</p>
+  <ul class="links">
+    <li><a href="mailto:kejianzhang@u.nus.edu" title="Email" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.500 7"/></svg></a></li>
+    <li><a href="KejianZhang_CV.pdf" title="CV" aria-label="CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></a></li>
+    <li><a href="https://scholar.google.com/citations?user=I1EjaxIAAAAJ&amp;hl=en" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2 9.500l10 5.500 10-5.500z"/><path d="M6 12v5c0 1.500 2.700 3 6 3s6-1.500 6-3v-5M22 9.500V15"/></svg></a></li>
+    <li><a href="https://www.linkedin.com/in/kejian-zhang-41151a317/" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.500v.01M12 17v-6M12 13.500c0-3.300 4.500-3.300 4.500 0V17"/></svg></a></li>
+  </ul>
+  <div class="intro">
+    <p>I am a Ph.D. student advised by <a href="https://doudouzhou.github.io/">Doudou Zhou</a>, whose group I joined in 2024 during my M.S. in Statistics at NUS. Before that I studied physics at Fudan University, where I wrote my undergraduate thesis on computational nuclear physics in the group of <a href="https://scholar.google.com/citations?user=yk0MnRQAAAAJ">Meiyue Shao</a>.</p>
+    <div>
+      <h2 class="ri">Research interests</h2>
+      <ul class="ints">
+        <li>LLM multi-agent systems and their evaluation at scale</li>
+        <li>Incomplete multi-source and multimodal data</li>
+        <li>AI for real-time strategy games</li>
+      </ul>
+    </div>
   </div>
-  <figure>
-    <canvas id="net" role="img" aria-label="A network of agents that grows with the slider. One agent and its direct neighbors are highlighted."></canvas>
-    <div class="n"><label for="s">Agents in the system</label><output id="o" for="s">64</output></div>
-    <input id="s" type="range" min="0" max="6" step="1" value="2" aria-describedby="cap">
-    <svg id="chart" viewBox="0 0 360 172" role="img" aria-label="Success rate against number of agents for two ways of coordinating agents. Warmup falls from 96.5% at 16 agents to 6.3% at 1024, Collaborative Prompting from 64.4% to 9.9%. They cross between 64 and 128 agents."></svg>
-    <figcaption id="cap">Drag to add agents. Warmup wins in a small system and loses in a large one. Circles are what <a href="#tessera">TESSERA</a> predicts from runs with 16 to 64 agents; lines are the real runs. This works because an agent (highlighted) reads only what is around it, however large the system.</figcaption>
-  </figure>
 </header>
 
 <section>
@@ -116,18 +42,18 @@ dd{margin:0}
       <span class="w">Junhan Yu<sup>*</sup>, <b>Kejian Zhang</b><sup>*</sup>, Doudou Zhou<sup>*</sup>, Guojun Zhu<sup>*</sup></span>
       <span class="v">Preprint, 2026 <a href="https://arxiv.org/abs/2607.01821">arXiv</a></span></div></li>
     <li><svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="two"></svg><div>
-      <span class="t">Two-Sample Testing with Block-Wise Missingness in Multi-Source Data</span>
+      <span class="t">Two-Sample Testing with <span class="nb">Block-Wise</span> Missingness in <span class="nb">Multi-Source</span> Data</span>
       <span class="w"><b>Kejian Zhang</b>, Muxuan Liang, Robert Maile, Doudou Zhou</span>
       <span class="v">Preprint, 2025 <a href="https://arxiv.org/abs/2508.17411">arXiv</a></span></div></li>
   </ol>
   <h3>Methodology</h3>
   <ol>
-    <li id="tessera"><svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="scale"></svg><div>
-      <span class="t">TESSERA: Thrifty Evaluation of Scaled-up Multi-Agent Systems via Estimated Responses of Agents</span>
+    <li><svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="scale"></svg><div>
+      <span class="t">TESSERA: Thrifty Evaluation of <span class="nb">Scaled-up</span> <span class="nb">Multi-Agent</span> Systems via Estimated Responses of Agents</span>
       <span class="w"><b>Kejian Zhang</b><sup>#</sup>, Zhi Zhang<sup>#</sup>, Guojun Zhu<sup>#</sup>, Doudou Zhou</span>
-      <span class="v">Preprint, 2026</span></div></li>
+      <span class="v">Preprint, 2026 <a href="tessera.html">Interactive figure</a></span></div></li>
     <li><svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="latent"></svg><div>
-      <span class="t">AgentCue: Statistical Summaries for Guiding Decentralized Multi-Agent Self-Organization</span>
+      <span class="t">AgentCue: Statistical Summaries for Guiding Decentralized <span class="nb">Multi-Agent</span> Self-Organization</span>
       <span class="w">Guojun Zhu, Xinyou Chen, <b>Kejian Zhang</b>, Sanguo Zhang, Zhi Zhang, Doudou Zhou</span>
       <span class="v">Preprint, 2026 <a href="https://arxiv.org/abs/2610.16621">arXiv</a></span></div></li>
     <li><svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="hawkes"></svg><div>
@@ -159,61 +85,7 @@ dd{margin:0}
 const NS="http://www.w3.org/2000/svg";
 const el=(p,t,a,s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;p.appendChild(e);return e};
 
-/* ---- network: sunflower layout, each agent linked to its three nearest earlier agents (about six links each) ---- */
-const SIZES=[16,32,64,128,256,512,1024],G=Math.PI*(3-Math.sqrt(5)),P=[],L=[];
-for(let i=0;i<1024;i++){const r=Math.sqrt(i+.5);P.push([r*Math.cos(i*G),r*Math.sin(i*G)])}
-for(let i=1;i<1024;i++){const d=[];for(let j=0;j<i;j++)d.push([(P[i][0]-P[j][0])**2+(P[i][1]-P[j][1])**2,j]);
-  d.sort((a,b)=>a[0]-b[0]);d.slice(0,3).forEach(q=>L.push([q[1],i]))}
-const ME=4,cv=document.getElementById("net"),cx=cv.getContext("2d");
-let shown=64,raf=0;
-function draw(n){
-  shown=n;const w=cv.clientWidth,h=cv.clientHeight,q=window.devicePixelRatio||1;
-  if(cv.width!==Math.round(w*q)||cv.height!==Math.round(h*q)){cv.width=Math.round(w*q);cv.height=Math.round(h*q)}
-  const c=getComputedStyle(document.documentElement),V=k=>c.getPropertyValue(k).trim();
-  cx.setTransform(q,0,0,q,0,0);cx.clearRect(0,0,w,h);
-  const m=Math.floor(n),k=(Math.min(w,h)/2-9)/Math.sqrt(n+.5),X=i=>w/2+P[i][0]*k,Y=i=>h/2+P[i][1]*k;
-  const rad=Math.max(1.5,Math.min(5.5,k*.3)),near=new Set();
-  cx.lineWidth=Math.max(.5,Math.min(1.3,k*.09));cx.strokeStyle=V("--edge");cx.beginPath();
-  for(const [a,b] of L){if(b>=m)break;if(a===ME||b===ME){near.add(a===ME?b:a);continue}cx.moveTo(X(a),Y(a));cx.lineTo(X(b),Y(b))}
-  cx.stroke();
-  cx.fillStyle=V("--dot");for(let i=0;i<m;i++){if(i===ME||near.has(i))continue;cx.beginPath();cx.arc(X(i),Y(i),rad,0,7);cx.fill()}
-  cx.strokeStyle=cx.fillStyle=V("--ink");cx.lineWidth=Math.max(1.2,Math.min(2.2,k*.14));cx.beginPath();
-  near.forEach(i=>{cx.moveTo(X(ME),Y(ME));cx.lineTo(X(i),Y(i))});cx.stroke();
-  near.forEach(i=>{cx.beginPath();cx.arc(X(i),Y(i),rad,0,7);cx.fill()});
-  cx.beginPath();cx.arc(X(ME),Y(ME),rad*1.7,0,7);cx.fill();
-}
-function grow(to){
-  cancelAnimationFrame(raf);
-  if(matchMedia("(prefers-reduced-motion:reduce)").matches){draw(to);return}
-  const from=shown,t0=performance.now(),D=520;
-  const f=t=>{const u=Math.min(1,(t-t0)/D),e=1-(1-u)**3;draw(Math.exp(Math.log(from)+(Math.log(to)-Math.log(from))*e));if(u<1)raf=requestAnimationFrame(f);else draw(to)};
-  raf=requestAnimationFrame(f);
-}
-
-/* ---- chart: success rates on DecArena in %, from the TESSERA paper ---- */
-const REAL={a:[96.5,74.2,48.2,29.3,17.5,10.6,6.3],b:[64.4,52.8,41.7,33.1,22.9,15.1,9.9]};
-const PRED={a:[30.5,18.3,11.2,6.5],b:[34.9,24.6,15.3,8.6]};
-const ch=document.getElementById("chart"),x=i=>34+i*52,y=v=>146-v*1.32;
-[0,50,100].forEach(v=>{el(ch,"line",{x1:34,x2:346,y1:y(v),y2:y(v),stroke:"var(--line)"});el(ch,"text",{x:28,y:y(v)+4,"text-anchor":"end"},v+"%")});
-const cur=el(ch,"line",{y1:56,y2:y(0),stroke:"var(--soft)","stroke-width":1});
-SIZES.forEach((n,i)=>el(ch,"text",{x:x(i),y:164,"text-anchor":"middle"},n));
-for(const k of ["a","b"]){
-  el(ch,"polyline",{points:REAL[k].map((v,i)=>x(i)+","+y(v)).join(" "),class:"s"+k,"stroke-width":2,"stroke-linejoin":"round"});
-  PRED[k].forEach((v,i)=>el(ch,"circle",{cx:x(i+3),cy:y(v),r:4.2,class:"s"+k,"stroke-width":1.6}));
-}
-el(ch,"text",{x:34,y:7},"Success rate");
-el(ch,"text",{x:300,y:32,"text-anchor":"end",class:"la"},"Warmup");
-el(ch,"text",{x:300,y:48,"text-anchor":"end",class:"lb"},"Collaborative Prompting");
-const ta=el(ch,"text",{class:"la","text-anchor":"end",x:346,y:32}),tb=el(ch,"text",{class:"lb","text-anchor":"end",x:346,y:48});
-
-const s=document.getElementById("s"),o=document.getElementById("o");
-function set(){const i=+s.value;o.textContent=SIZES[i].toLocaleString("en");s.setAttribute("aria-valuetext",SIZES[i]+" agents");
-  cur.setAttribute("x1",x(i));cur.setAttribute("x2",x(i));ta.textContent=REAL.a[i].toFixed(1)+"%";tb.textContent=REAL.b[i].toFixed(1)+"%"}
-s.addEventListener("input",()=>{set();grow(SIZES[+s.value])});
-set();draw(SIZES[+s.value]);
-new ResizeObserver(()=>draw(shown)).observe(cv);
-matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>draw(shown));
-
+const G=Math.PI*(3-Math.sqrt(5)),P=[];for(let i=0;i<120;i++){const r=Math.sqrt(i+.5);P.push([r*Math.cos(i*G),r*Math.sin(i*G)])}
 /* ---- one small drawing per paper ---- */
 const grid=(g,R,cls)=>R.forEach((r,i)=>[...r].forEach((c,j)=>el(g,"rect",{x:13.5+j*10.5,y:13.5+i*10.5,width:8,height:8,rx:1,class:c==="."?"sm":cls(i,j)})));
 const TH={
