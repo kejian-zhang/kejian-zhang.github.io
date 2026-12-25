@@ -5,74 +5,125 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kejian Zhang</title>
 <meta name="description" content="Kejian Zhang, Ph.D. student in Statistics and Data Science at the National University of Singapore. LLM multi-agent systems and incomplete multi-source data.">
+<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<nav class="bar" aria-label="Main"><div>
+  <a class="me" href="./">Kejian Zhang</a>
+  <a href="#about">About</a>
+  <a href="#news">News</a>
+  <a href="#papers">Papers</a>
+  <a href="#teaching">Teaching</a>
+  <a href="KejianZhang_CV.pdf">CV</a>
+  <button id="theme" aria-label="Switch between light and dark"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+</div></nav>
 <main>
-<header>
-  <h1>Kejian Zhang</h1>
-  <p class="role">Ph.D. student in Statistics and Data Science<br>National University of Singapore</p>
-  <ul class="links">
-    <li><a href="mailto:kejianzhang@u.nus.edu" title="Email" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.500 7"/></svg></a></li>
-    <li><a href="KejianZhang_CV.pdf" title="CV" aria-label="CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></a></li>
-    <li><a href="https://scholar.google.com/citations?user=I1EjaxIAAAAJ&amp;hl=en" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2 9.500l10 5.500 10-5.500z"/><path d="M6 12v5c0 1.500 2.700 3 6 3s6-1.500 6-3v-5M22 9.500V15"/></svg></a></li>
-    <li><a href="https://www.linkedin.com/in/kejian-zhang-41151a317/" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.500v.01M12 17v-6M12 13.500c0-3.300 4.500-3.300 4.500 0V17"/></svg></a></li>
-  </ul>
-  <div class="intro">
-    <p>I started my Ph.D. in August 2025, advised by <a href="https://doudouzhou.github.io/">Doudou Zhou</a>. I received my M.S. in Statistics from the National University of Singapore in 2025 and my B.S. in Physics from Fudan University in 2024.</p>
+<section id="about" style="margin-top:0">
+  <div class="hi">
+    <svg class="portrait" viewBox="0 0 120 120" role="img" aria-label="Placeholder: a data matrix with blocks missing"><rect x="24.7" y="24.7" width="9.6" height="9.6" rx="1"/><rect x="36.7" y="24.7" width="9.6" height="9.6" rx="1"/><rect x="48.7" y="24.7" width="9.6" height="9.6" rx="1"/><rect x="60.7" y="24.7" width="9.6" height="9.6" rx="1"/><rect x="72.7" y="24.7" width="9.6" height="9.6" rx="1"/><rect x="84.7" y="24.7" width="9.6" height="9.6" rx="1"/><rect x="24.7" y="36.7" width="9.6" height="9.6" rx="1"/><rect x="36.7" y="36.7" width="9.6" height="9.6" rx="1"/><rect x="48.7" y="36.7" width="9.6" height="9.6" rx="1"/><rect x="60.7" y="36.7" width="9.6" height="9.6" rx="1"/><rect x="72.7" y="36.7" width="9.6" height="9.6" rx="1"/><rect x="84.7" y="36.7" width="9.6" height="9.6" rx="1"/><rect x="24.7" y="48.7" width="9.6" height="9.6" rx="1"/><rect x="36.7" y="48.7" width="9.6" height="9.6" rx="1"/><rect x="48.7" y="48.7" width="9.6" height="9.6" rx="1"/><rect class="m" x="60.7" y="48.7" width="9.6" height="9.6" rx="1"/><rect class="m" x="72.7" y="48.7" width="9.6" height="9.6" rx="1"/><rect class="m" x="84.7" y="48.7" width="9.6" height="9.6" rx="1"/><rect x="24.7" y="60.7" width="9.6" height="9.6" rx="1"/><rect x="36.7" y="60.7" width="9.6" height="9.6" rx="1"/><rect x="48.7" y="60.7" width="9.6" height="9.6" rx="1"/><rect class="m" x="60.7" y="60.7" width="9.6" height="9.6" rx="1"/><rect class="m" x="72.7" y="60.7" width="9.6" height="9.6" rx="1"/><rect class="m" x="84.7" y="60.7" width="9.6" height="9.6" rx="1"/><rect class="m" x="24.7" y="72.7" width="9.6" height="9.6" rx="1"/><rect class="m" x="36.7" y="72.7" width="9.6" height="9.6" rx="1"/><rect x="48.7" y="72.7" width="9.6" height="9.6" rx="1"/><rect x="60.7" y="72.7" width="9.6" height="9.6" rx="1"/><rect x="72.7" y="72.7" width="9.6" height="9.6" rx="1"/><rect x="84.7" y="72.7" width="9.6" height="9.6" rx="1"/><rect class="m" x="24.7" y="84.7" width="9.6" height="9.6" rx="1"/><rect class="m" x="36.7" y="84.7" width="9.6" height="9.6" rx="1"/><rect x="48.7" y="84.7" width="9.6" height="9.6" rx="1"/><rect x="60.7" y="84.7" width="9.6" height="9.6" rx="1"/><rect x="72.7" y="84.7" width="9.6" height="9.6" rx="1"/><rect x="84.7" y="84.7" width="9.6" height="9.6" rx="1"/></svg>
     <div>
-      <h2 class="ri">Research interests</h2>
-      <ul class="ints">
-        <li>LLM multi-agent systems and their evaluation at scale</li>
-        <li>Incomplete multi-source and multimodal data</li>
-        <li>AI for real-time strategy games</li>
-      </ul>
+      <h1>Kejian Zhang</h1>
+      <p class="role">Ph.D. student in Statistics and Data Science<br>National University of Singapore</p>
+      <ul class="links">
+    <li><a href="mailto:kejianzhang@u.nus.edu" title="Email" aria-label="Email"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.500 7"/></svg></a></li>
+    <li><a href="https://scholar.google.com/citations?user=I1EjaxIAAAAJ&amp;hl=en" title="Google Scholar" aria-label="Google Scholar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2 9.500l10 5.500 10-5.500z"/><path d="M6 12v5c0 1.500 2.700 3 6 3s6-1.500 6-3v-5M22 9.500V15"/></svg></a></li>
+    <li><a href="https://www.linkedin.com/in/kejian-zhang-41151a317/" title="LinkedIn" aria-label="LinkedIn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.500v.01M12 17v-6M12 13.500c0-3.300 4.500-3.300 4.500 0V17"/></svg></a></li>
+  </ul>
     </div>
   </div>
-</header>
-
-<section>
-  <h2>Publications</h2>
-  <div>
-  <p class="key"><sup>*</sup> Alphabetical order &emsp; <sup>#</sup> Equal contribution</p>
-  <h3>Theory</h3>
-  <ol>
-    <li><svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="calib"></svg><div>
-      <span class="t">Pattern-Calibrated Multimodal Prediction under Blockwise Missingness</span>
-      <span class="w">Junhan Yu<sup>*</sup>, <b>Kejian Zhang</b><sup>*</sup>, Doudou Zhou<sup>*</sup>, Guojun Zhu<sup>*</sup></span>
-      <span class="v">Preprint, 2026 <a href="https://arxiv.org/abs/2607.01821">arXiv</a></span></div></li>
-    <li><svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="two"></svg><div>
-      <span class="t">Two-Sample Testing with <span class="nb">Block-Wise</span> Missingness in <span class="nb">Multi-Source</span> Data</span>
-      <span class="w"><b>Kejian Zhang</b>, Muxuan Liang, Robert Maile, Doudou Zhou</span>
-      <span class="v">Preprint, 2025 <a href="https://arxiv.org/abs/2508.17411">arXiv</a></span></div></li>
-  </ol>
-  <h3>Methodology</h3>
-  <ol>
-    <li><svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="scale"></svg><div>
-      <span class="t">TESSERA: Thrifty Evaluation of <span class="nb">Scaled-up</span> <span class="nb">Multi-Agent</span> Systems via Estimated Responses of Agents</span>
-      <span class="w"><b>Kejian Zhang</b><sup>#</sup>, Zhi Zhang<sup>#</sup>, Guojun Zhu<sup>#</sup>, Doudou Zhou</span>
-      <span class="v">Preprint, 2026 <a href="tessera.html">Interactive figure</a></span></div></li>
-    <li><svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="latent"></svg><div>
-      <span class="t">AgentCue: Statistical Summaries for Guiding Decentralized <span class="nb">Multi-Agent</span> Self-Organization</span>
-      <span class="w">Guojun Zhu, Xinyou Chen, <b>Kejian Zhang</b>, Sanguo Zhang, Zhi Zhang, Doudou Zhou</span>
-      <span class="v">Preprint, 2026 <a href="https://arxiv.org/abs/2610.16621">arXiv</a></span></div></li>
-    <li><svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="hawkes"></svg><div>
-      <span class="t">From Hawkes Processes to Attention: Time-Modulated Mechanisms for Event Sequences</span>
-      <span class="w">Xinzi Tan, <b>Kejian Zhang</b>, Junhan Yu, Doudou Zhou</span>
-      <span class="v">AISTATS 2026 <a href="https://arxiv.org/abs/2601.09220">arXiv</a></span></div></li>
-  </ol>
+  <p>Hi! I started my Ph.D. in August 2025, advised by <a href="https://doudouzhou.github.io/">Doudou Zhou</a>. I received my M.S. in Statistics from the National University of Singapore in 2025 and my B.S. in Physics from Fudan University in 2024.</p>
+  <p style="margin-bottom:0">These days I am interested in:</p>
+  <div class="topics" style="margin-top:.8rem">
+    <details><summary>LLM multi-agent systems</summary><p>How a team of agents behaves when it grows from a few dozen to a thousand, and how agents can organize themselves without a manager. See <a href="#papers" data-go="agents">TESSERA and AgentCue</a>.</p></details>
+    <details><summary>Incomplete multi-source data</summary><p>Testing and prediction when some sources are missing whole blocks of variables, as often happens in healthcare studies. See <a href="#papers" data-go="data">two papers</a>.</p></details>
+    <details><summary>AI for real-time strategy games</summary><p>A newer interest: agents that have to plan and act at the same time.</p></details>
   </div>
 </section>
 
-<section>
+<section id="news">
+  <h2>News</h2>
+  <dl class="dated">
+    <dt>Dec 2026</dt><dd>New preprint: TESSERA predicts how well a large team of LLM agents works from small runs. Try the <a href="tessera.html">interactive figure</a>.</dd>
+    <dt>Oct 2026</dt><dd><a href="https://arxiv.org/abs/2610.16621">AgentCue</a> is on arXiv.</dd>
+    <dt>Jul 2026</dt><dd>Our paper on <a href="https://arxiv.org/abs/2607.01821">multimodal prediction with missing blocks</a> is on arXiv.</dd>
+    <dt>Jan 2026</dt><dd><a href="https://arxiv.org/abs/2601.09220">From Hawkes Processes to Attention</a> is on arXiv, published at AISTATS 2026.</dd>
+    <dt>Aug 2025</dt><dd>Started my Ph.D. at NUS, and our paper on <a href="https://arxiv.org/abs/2508.17411">two-sample testing with missing blocks</a> is on arXiv.</dd>
+  </dl>
+</section>
+
+<section id="papers">
+  <h2>Papers</h2>
+  <div class="tools" role="group" aria-label="Filter papers by topic">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="agents" aria-pressed="false">LLM agents</button>
+    <button data-f="data" aria-pressed="false">Missing data</button>
+    <button data-f="events" aria-pressed="false">Event sequences</button>
+  </div>
+  <p class="key"><sup>*</sup> Alphabetical order &emsp; <sup>#</sup> Equal contribution</p>
+    <div class="group"><h3>Theory</h3>
+    <ul class="pubs">
+      <li data-topic="data">
+        <svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="calib"></svg>
+        <div><span class="t">Pattern-Calibrated Multimodal Prediction under Blockwise Missingness</span><span class="w">Junhan Yu<sup>*</sup>, <b>Kejian Zhang</b><sup>*</sup>, Doudou Zhou<sup>*</sup>, Guojun Zhu<sup>*</sup></span><span class="v"><span>Preprint, 2026</span> <a href="https://arxiv.org/abs/2607.01821">arXiv</a> <a href="https://arxiv.org/pdf/2607.01821">PDF</a> <button data-bib aria-expanded="false">BibTeX</button></span>
+        <div class="bib" hidden><pre>@article{yu2026pattern,
+  title   = {Pattern-Calibrated Multimodal Prediction under Blockwise Missingness},
+  author  = {Junhan Yu and Kejian Zhang and Doudou Zhou and Guojun Zhu},
+  journal = {arXiv preprint arXiv:2607.01821},
+  year    = {2026}
+}</pre><button data-copy>Copy</button></div></div>
+      </li>
+      <li data-topic="data">
+        <svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="two"></svg>
+        <div><span class="t">Two-Sample Testing with <span class="nb">Block-Wise</span> Missingness in <span class="nb">Multi-Source</span> Data</span><span class="w"><b>Kejian Zhang</b>, Muxuan Liang, Robert Maile, Doudou Zhou</span><span class="v"><span>Preprint, 2025</span> <a href="https://arxiv.org/abs/2508.17411">arXiv</a> <a href="https://arxiv.org/pdf/2508.17411">PDF</a> <button data-bib aria-expanded="false">BibTeX</button></span>
+        <div class="bib" hidden><pre>@article{zhang2025two,
+  title   = {Two-Sample Testing with Block-Wise Missingness in Multi-Source Data},
+  author  = {Kejian Zhang and Muxuan Liang and Robert Maile and Doudou Zhou},
+  journal = {arXiv preprint arXiv:2508.17411},
+  year    = {2025}
+}</pre><button data-copy>Copy</button></div></div>
+      </li>
+    </ul></div>
+    <div class="group"><h3>Methodology</h3>
+    <ul class="pubs">
+      <li data-topic="agents">
+        <svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="scale"></svg>
+        <div><span class="t">TESSERA: Thrifty Evaluation of <span class="nb">Scaled-up</span> <span class="nb">Multi-Agent</span> Systems via Estimated Responses of Agents</span><span class="w"><b>Kejian Zhang</b><sup>#</sup>, Zhi Zhang<sup>#</sup>, Guojun Zhu<sup>#</sup>, Doudou Zhou</span><span class="v"><span>Preprint, 2026</span> <a href="tessera.html">Interactive figure</a></span></div>
+      </li>
+      <li data-topic="agents">
+        <svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="latent"></svg>
+        <div><span class="t">AgentCue: Statistical Summaries for Guiding Decentralized <span class="nb">Multi-Agent</span> Self-Organization</span><span class="w">Guojun Zhu, Xinyou Chen, <b>Kejian Zhang</b>, Sanguo Zhang, Zhi Zhang, Doudou Zhou</span><span class="v"><span>Preprint, 2026</span> <a href="https://arxiv.org/abs/2610.16621">arXiv</a> <a href="https://arxiv.org/pdf/2610.16621">PDF</a> <button data-bib aria-expanded="false">BibTeX</button></span>
+        <div class="bib" hidden><pre>@article{zhu2026agentcue,
+  title   = {AgentCue: Statistical Summaries for Guiding Decentralized Multi-Agent Self-Organization},
+  author  = {Guojun Zhu and Xinyou Chen and Kejian Zhang and Sanguo Zhang and Zhi Zhang and Doudou Zhou},
+  journal = {arXiv preprint arXiv:2610.16621},
+  year    = {2026}
+}</pre><button data-copy>Copy</button></div></div>
+      </li>
+      <li data-topic="events">
+        <svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="hawkes"></svg>
+        <div><span class="t">From Hawkes Processes to Attention: Time-Modulated Mechanisms for Event Sequences</span><span class="w">Xinzi Tan, <b>Kejian Zhang</b>, Junhan Yu, Doudou Zhou</span><span class="v"><span class="acc">AISTATS 2026</span> <a href="https://arxiv.org/abs/2601.09220">arXiv</a> <a href="https://arxiv.org/pdf/2601.09220">PDF</a> <button data-bib aria-expanded="false">BibTeX</button></span>
+        <div class="bib" hidden><pre>@inproceedings{tan2026from,
+  title     = {From Hawkes Processes to Attention: Time-Modulated Mechanisms for Event Sequences},
+  author    = {Xinzi Tan and Kejian Zhang and Junhan Yu and Doudou Zhou},
+  booktitle = {International Conference on Artificial Intelligence and Statistics},
+  year      = {2026}
+}</pre><button data-copy>Copy</button></div></div>
+      </li>
+    </ul></div>
+</section>
+
+<section id="teaching">
   <h2>Teaching and awards</h2>
-  <dl>
+  <dl class="dated">
     <dt>2025 – now</dt><dd>Teaching assistant for natural language processing at NUS: DSA4213 (Fall 2025, Fall 2026), ST5230 (Spring 2026)</dd>
     <dt>2025 – now</dt><dd>NUS Research Scholarship</dd>
   </dl>
 </section>
 </main>
+<footer><span>Last updated December 2026</span><a href="#about">Back to top</a></footer>
 <script>
+document.getElementById("theme").addEventListener("click",()=>{const r=document.documentElement;localStorage.theme=r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";dispatchEvent(new Event("theme"))});
 const NS="http://www.w3.org/2000/svg";
 const el=(p,t,a,s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;p.appendChild(e);return e};
 
@@ -92,6 +143,36 @@ const TH={
     el(g,"path",{d,class:"sa","stroke-width":2});T.forEach(q=>el(g,"line",{x1:q,x2:q,y1:66,y2:75,class:"sb","stroke-width":2.2}));el(g,"line",{x1:10,x2:78,y1:75.5,y2:75.5,class:"se"})}
 };
 document.querySelectorAll("[data-th]").forEach(e=>TH[e.dataset.th](e));
+
+/* filter papers by topic */
+const F=[...document.querySelectorAll("[data-f]")];
+function filter(k){
+  F.forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===k));
+  document.querySelectorAll(".pubs>li").forEach(l=>l.hidden=k!=="all"&&l.dataset.topic!==k);
+  document.querySelectorAll(".group").forEach(g=>g.hidden=!g.querySelector("li:not([hidden])"));
+}
+F.forEach(b=>b.addEventListener("click",()=>filter(b.dataset.f)));
+document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",()=>filter(a.dataset.go)));
+
+/* bibtex */
+document.querySelectorAll("[data-bib]").forEach(b=>b.addEventListener("click",()=>{
+  const d=b.closest("li").querySelector(".bib");d.hidden=!d.hidden;b.setAttribute("aria-expanded",!d.hidden)}));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent="Copied"}
+  catch{getSelection().selectAllChildren(b.previousElementSibling);b.textContent="Selected"}
+  setTimeout(()=>b.textContent="Copy",1600)}));
+
+/* mark the current section in the bar */
+const S=[...document.querySelectorAll("main>section")],A=S.map(s=>document.querySelector('.bar a[href="#'+s.id+'"]'));
+let want=-1; // at the end of the page the clicked section wins over the last one
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{want=S.findIndex(s=>"#"+s.id===a.getAttribute("href"));setTimeout(mark,50)}));
+["wheel","touchmove","keydown"].forEach(e=>addEventListener(e,()=>want=-1,{passive:true}));
+function mark(){
+  const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;let k=0;
+  S.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)k=i});if(end&&scrollY>0)k=want<0?S.length-1:want;
+  A.forEach((a,i)=>{a.classList.toggle("on",i===k);i===k?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")});
+}
+addEventListener("scroll",mark,{passive:true});addEventListener("resize",mark);mark();
 </script>
 </body>
 </html>

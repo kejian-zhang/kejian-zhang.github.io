@@ -5,11 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TESSERA | Kejian Zhang</title>
 <meta name="description" content="Interactive figure for TESSERA: predicting how well a large LLM multi-agent system works from small runs.">
+<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<nav class="bar" aria-label="Main"><div>
+  <a class="me" href="./">Kejian Zhang</a>
+  <a href="./#about">About</a>
+  <a href="./#news">News</a>
+  <a href="./#papers">Papers</a>
+  <a href="./#teaching">Teaching</a>
+  <a href="KejianZhang_CV.pdf">CV</a>
+  <button id="theme" aria-label="Switch between light and dark"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+</div></nav>
 <main class="sub">
-<p class="back"><a href="./">Back to homepage</a></p>
 <h1>TESSERA: Thrifty Evaluation of <span class="nb">Scaled-up</span> <span class="nb">Multi-Agent</span> Systems via Estimated Responses of Agents</h1>
 <p class="role">Kejian Zhang<sup>#</sup>, Zhi Zhang<sup>#</sup>, Guojun Zhu<sup>#</sup>, Doudou Zhou<br><span class="key"><sup>#</sup> Equal contribution</span></p>
 <p class="lead">The best way to coordinate a team of LLM agents can change as the team grows, and trying every way with a thousand agents is expensive. TESSERA records how single agents decide in small runs, fits a rule to those decisions, and replays the large system with the rule in place of the LLM.</p>
@@ -23,7 +32,9 @@
   <figcaption id="cap">Drag to add agents. Warmup wins in a small system and loses in a large one. Lines are real runs on DecArena; circles are what TESSERA predicts from runs with 16 to 64 agents. This works because an agent (highlighted) reads only what is around it, however large the system. The network is an illustration.</figcaption>
 </figure>
 </main>
+<footer><a href="./">Back to homepage</a></footer>
 <script>
+document.getElementById("theme").addEventListener("click",()=>{const r=document.documentElement;localStorage.theme=r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";dispatchEvent(new Event("theme"))});
 const NS="http://www.w3.org/2000/svg";
 const el=(p,t,a,s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;p.appendChild(e);return e};
 
@@ -80,7 +91,7 @@ function set(){const i=+s.value;o.textContent=SIZES[i].toLocaleString("en");s.se
 s.addEventListener("input",()=>{set();grow(SIZES[+s.value])});
 set();draw(SIZES[+s.value]);
 new ResizeObserver(()=>draw(shown)).observe(cv);
-matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>draw(shown));
+addEventListener("theme",()=>draw(shown));
 
 </script>
 </body>
