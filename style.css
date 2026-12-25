@@ -77,7 +77,7 @@ h3{font:600 1rem/1.4 var(--sans);color:var(--soft);margin:2rem 0 1rem}
 .w{display:block;color:var(--soft);font-size:.96rem;margin:.15rem 0}
 .w b{color:var(--ink);font-weight:600}
 .v{display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.93rem;color:var(--soft)}
-.v .acc{color:var(--ink);font-weight:600}
+.v .acc{font-weight:600}
 [hidden]{display:none!important}
 sup{line-height:0;font-size:.72em}
 .nb{white-space:nowrap}
