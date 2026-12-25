@@ -132,7 +132,7 @@ document.querySelectorAll("[data-th]").forEach(e=>TH[e.dataset.th](e));
 /* mark the current section in the bar */
 const S=[...document.querySelectorAll("main>section")],A=S.map(s=>document.querySelector('.bar a[href="#'+s.id+'"]'));
 let want=-1; // at the end of the page the clicked section wins over the last one
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{want=S.findIndex(s=>"#"+s.id===a.getAttribute("href"));setTimeout(mark,50)}));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{want=S.findIndex(s=>s.contains(document.querySelector(a.getAttribute("href"))));setTimeout(mark,50)}));
 ["wheel","touchmove","keydown"].forEach(e=>addEventListener(e,()=>want=-1,{passive:true}));
 function mark(){
   const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;let k=0;
