@@ -28,15 +28,15 @@ document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers
 <main class="sub">
 <h1>TESSERA: Thrifty Evaluation of <span class="nb">Scaled-up</span> <span class="nb">Multi-Agent</span> Systems via Estimated Responses of Agents</h1>
 <p class="role">Kejian Zhang<sup>#</sup>, Zhi Zhang<sup>#</sup>, Guojun Zhu<sup>#</sup>, Doudou Zhou<br><span class="key"><sup>#</sup> <span lang="en">Equal contribution</span><span lang="zh">同等贡献</span></span></p>
-<p class="lead"><span lang="en">The best way to coordinate a team of LLM agents can change as the team grows, and trying every way with a thousand agents is expensive. TESSERA records how single agents decide in small runs, fits a rule to those decisions, and replays the large system with the rule in place of the LLM.</span><span lang="zh">协调一群 LLM 智能体的最佳方式，可能会随规模扩大而改变，而用上千个智能体逐一尝试代价很高。TESSERA 在小规模运行中记录单个智能体如何做决定，据此拟合出一条规则，再用这条规则代替 LLM，重放大规模系统。</span></p>
+<p class="lead"><span lang="en">The best way to coordinate a team of LLM agents can change as the team grows, and trying every way with a thousand agents is expensive. TESSERA records how single agents decide in small runs, fits a rule to those decisions, and replays the large system with the rule in place of the LLM.</span><span lang="zh">多智能体系统的最优协作方式可能随规模而变，而用上千个智能体逐一测试各种方式成本高昂。TESSERA 在小规模运行中记录单个智能体的决策，据此拟合局部规则，再以该规则代替大语言模型，在目标规模下重放整个系统。</span></p>
 <figure>
-  <div class="n"><label for="s"><span lang="en">Agents in the system</span><span lang="zh">系统中的智能体数量</span></label><output id="o" for="s">64</output></div>
+  <div class="n"><label for="s"><span lang="en">Agents in the system</span><span lang="zh">智能体数量</span></label><output id="o" for="s">64</output></div>
   <input id="s" type="range" min="0" max="6" step="1" value="2" aria-describedby="cap">
   <div class="demo">
     <canvas id="net" role="img" aria-label="A network of agents that grows with the slider. One agent and its direct neighbors are highlighted."></canvas>
     <svg id="chart" viewBox="0 -8 360 180" role="img" aria-label="Success rate against number of agents for two ways of coordinating agents. Warmup falls from 96.5% at 16 agents to 6.3% at 1024, Collaborative Prompting from 64.4% to 9.9%. They cross between 64 and 128 agents."></svg>
   </div>
-  <figcaption id="cap"><span lang="en">Drag to add agents. Warmup wins in a small system and loses in a large one. Lines are real runs on DecArena; circles are what TESSERA predicts from runs with 16 to 64 agents. This works because an agent (highlighted) reads only what is around it, however large the system. The network is an illustration.</span><span lang="zh">拖动滑块增加智能体。Warmup 在小系统中领先，在大系统中落后。折线是 DecArena 上的真实运行结果，圆圈是 TESSERA 根据 16 到 64 个智能体的运行做出的预测。之所以能够预测，是因为无论系统多大，每个智能体（如高亮的那个）只能读到自己周围的信息。网络图仅为示意。</span></figcaption>
+  <figcaption id="cap"><span lang="en">Drag to add agents. Warmup wins in a small system and loses in a large one. Lines are real runs on DecArena; circles are what TESSERA predicts from runs with 16 to 64 agents. This works because an agent (highlighted) reads only what is around it, however large the system. The network is an illustration.</span><span lang="zh">拖动滑块可改变智能体数量。Warmup 在小规模系统中成功率更高，在大规模系统中则不及 Collaborative Prompting。折线为 DecArena 上的真实运行结果，圆圈为 TESSERA 基于 16 至 64 个智能体的运行给出的预测。这种外推之所以可行，是因为无论系统多大，每个智能体（如图中高亮者）都只读取自身周围的信息。网络图仅为示意。</span></figcaption>
 </figure>
 </main>
 <footer><a href="./"><span lang="en">Back to homepage</span><span lang="zh">返回主页</span></a></footer>
