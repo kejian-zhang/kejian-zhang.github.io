@@ -7,55 +7,68 @@
 <meta name="description" content="Kejian Zhang, Ph.D. student in Statistics and Data Science at the National University of Singapore. LLM multi-agent systems and incomplete multi-source data.">
 <style>
 :root{
-  --paper:#fbfcfd; --ink:#1b2430; --soft:#5a6270; --line:#d5dbe3; --navy:#1f3a5f; --cell:#c3d0e0;
+  --paper:#fbfcfd; --panel:#eff3f8; --ink:#17202b; --soft:#566171; --line:#d3dae3;
+  --a:#1f5fa8; --b:#c2571a; --bt:#a94812; --dot:#93a9c4; --edge:#cfd9e5;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   --sans:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
   color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){
-  :root{--paper:#12171e;--ink:#e3e8ee;--soft:#9aa5b3;--line:#2c3541;--navy:#9dbde6;--cell:#33475f}
+  :root{--paper:#12171e;--panel:#19212b;--ink:#e6ebf1;--soft:#9ba7b6;--line:#2d3743;
+    --a:#5b9bea;--b:#d9762f;--bt:#e68c4b;--dot:#5d7695;--edge:#2b394a}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.62 var(--serif)}
-main{max-width:47rem;margin:0 auto;padding:4.5rem 1.5rem 4rem}
-a{color:var(--navy);text-decoration-thickness:1px;text-underline-offset:.18em}
+main{max-width:66rem;margin:0 auto;padding:4rem 2rem}
+a{color:var(--a);text-decoration-thickness:1px;text-underline-offset:.18em}
 a:hover{text-decoration-thickness:2px}
-a:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:2px}
-header{display:grid;grid-template-columns:1fr 9rem;gap:2.5rem;align-items:start}
-h1{font:600 2.35rem/1.15 var(--serif);margin:0;letter-spacing:-.01em;text-wrap:balance}
-.role{margin:.55rem 0 0;color:var(--soft)}
-.links{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;margin:1.1rem 0 0;padding:0;list-style:none;font:.95rem/1.5 var(--sans)}
-/* the picture: a data matrix with blocks missing, as in the block-wise missingness papers; replace with a photo */
-.portrait{width:100%;height:auto;display:block}
-.portrait rect{fill:var(--cell)}
-.portrait rect.m{fill:none;stroke:var(--line);stroke-width:1}
-section{margin-top:3rem}
-h2{font:600 1rem/1.3 var(--sans);color:var(--navy);margin:0 0 1rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
-h3{font:600 .95rem/1.3 var(--sans);margin:1.8rem 0 .7rem}
-p{margin:0 0 1rem}
-.key{font:.88rem/1.5 var(--sans);color:var(--soft);margin:0}
-ol.pubs{margin:0;padding:0;list-style:none}
-ol.pubs li{margin:0 0 1.35rem}
-.t{font-weight:600;display:block;text-wrap:pretty}
-.a{display:block;color:var(--soft)}
-.a b{color:var(--ink);font-weight:600}
-.v{display:block}
-.v a{font:.9rem var(--sans);margin-left:.5rem}
+a:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:4px;border-radius:3px}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25rem);gap:3.5rem;align-items:start}
+h1{font:600 3.3rem/1.05 var(--serif);margin:0;letter-spacing:-.022em}
+.role{margin:.9rem 0 0;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin:1rem 0 1.9rem;padding:0;list-style:none;font:.95rem/1.6 var(--sans)}
+p{margin:0 0 1rem;max-width:36rem}
+/* interactive figure */
+figure{margin:0;background:var(--panel);border-radius:10px;padding:1.1rem 1.2rem 1.2rem;font-family:var(--sans)}
+canvas{display:block;width:100%;aspect-ratio:1/.82}
+.n{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;font-size:.9rem;color:var(--soft)}
+.n output{font:600 1.5rem/1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:.55rem 0 .7rem;accent-color:var(--a);height:1.5rem;cursor:pointer}
+#chart{display:block;width:100%;height:auto;overflow:visible}
+#chart text{font:12px var(--sans);fill:var(--soft)}
+#chart .la{fill:var(--a);font-weight:600}#chart .lb{fill:var(--bt);font-weight:600}
+figcaption{font-size:.86rem;line-height:1.5;color:var(--soft);margin-top:.7rem}
+section{margin-top:4rem;display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:0 2.5rem;border-top:1px solid var(--line);padding-top:1.3rem}
+h2{font:600 1.25rem/1.35 var(--serif);margin:0}
+.key{font:.85rem/1.5 var(--sans);color:var(--soft);margin:.25rem 0 1.6rem}
+h3{font:600 .95rem/1.4 var(--sans);color:var(--soft);margin:2.2rem 0 1rem}
+h3:first-of-type{margin-top:0}
+ol{margin:0;padding:0;list-style:none}
+ol li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:1.4rem;margin:0 0 1.7rem;align-items:start}
+.th{width:100%;height:auto;display:block;background:var(--panel);border-radius:8px}
+.t{font-weight:600;font-size:1.12rem;line-height:1.38;display:block;text-wrap:pretty}
+.d{display:block;margin:.2rem 0 .25rem}
+.w{display:block;color:var(--soft);font-size:.98rem}
+.w b{color:var(--ink);font-weight:600}
+.v{display:block;font:.9rem/1.6 var(--sans);color:var(--soft)}
+.v a{margin-left:.6rem}
 sup{line-height:0;font-size:.72em}
-dl{display:grid;grid-template-columns:7.5rem 1fr;gap:.45rem 1.25rem;margin:0}
-dt{color:var(--soft);font-variant-numeric:tabular-nums lining-nums}
-dd{margin:0;min-width:0}
-footer{margin-top:3.5rem;padding-top:1rem;border-top:1px solid var(--line);font:.85rem var(--sans);color:var(--soft)}
-@media (max-width:36rem){
-  main{padding:2.5rem 1.25rem 3rem}
-  header{grid-template-columns:1fr;gap:1.5rem}
-  .portrait{width:7rem;order:-1}
-  h1{font-size:2rem}
-  dl{grid-template-columns:1fr;gap:0}
-  dd{margin-bottom:.8rem}
+dl{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.5rem 1.4rem;margin:0}
+dt{color:var(--soft);font-variant-numeric:lining-nums tabular-nums}
+dd{margin:0}
+.fa{fill:var(--a)}.fb{fill:var(--b)}.fd{fill:var(--dot)}.sa{stroke:var(--a);fill:none}.sb{stroke:var(--b);fill:none}.se{stroke:var(--dot);fill:none}.sm{stroke:var(--dot);fill:none;opacity:.55}
+@media (max-width:58rem){
+  header{grid-template-columns:1fr;gap:2.2rem}
+  figure{max-width:32rem}
+  section{grid-template-columns:1fr;gap:1.1rem}
 }
-@media print{main{padding:0}}
+@media (max-width:34rem){
+  main{padding:2.4rem 1.25rem}
+  h1{font-size:2.6rem}
+  ol li{grid-template-columns:3.8rem minmax(0,1fr);gap:1rem}
+  dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:.8rem}
+}
 </style>
 </head>
 <body>
@@ -63,46 +76,56 @@ footer{margin-top:3.5rem;padding-top:1rem;border-top:1px solid var(--line);font:
 <header>
   <div>
     <h1>Kejian Zhang</h1>
-    <p class="role">Ph.D. student, Department of Statistics and Data Science<br>National University of Singapore</p>
+    <p class="role">Ph.D. student in Statistics and Data Science<br>National University of Singapore</p>
     <ul class="links">
-      <li><a href="mailto:kejianzhang@u.nus.edu">kejianzhang@u.nus.edu</a></li>
+      <li><a href="mailto:kejianzhang@u.nus.edu">Email</a></li>
       <li><a href="KejianZhang_CV.pdf">CV</a></li>
       <li><a href="https://www.linkedin.com/in/kejian-zhang-41151a317/">LinkedIn</a></li>
     </ul>
+    <p>I study what happens to teams of LLM agents when they grow. Running a thousand agents is expensive, so I look for ways to predict from a few dozen how well a larger system will work, and for statistical models that help agents organize themselves.</p>
+    <p>I also work on data that arrive incomplete: testing and prediction when entire blocks of variables are missing from some sources, a common situation in healthcare studies.</p>
+    <p>My advisor is <a href="https://doudouzhou.github.io/">Doudou Zhou</a>. I came to statistics from physics, with a B.S. from Fudan University and an M.S. from NUS.</p>
   </div>
-  <svg class="portrait" viewBox="0 0 120 120" role="img" aria-label="A data matrix with blocks of entries missing"><g id="m"></g></svg>
+  <figure>
+    <canvas id="net" role="img" aria-label="A network of agents that grows with the slider. One agent and its direct neighbors are highlighted."></canvas>
+    <div class="n"><label for="s">Agents in the system</label><output id="o" for="s">64</output></div>
+    <input id="s" type="range" min="0" max="6" step="1" value="2" aria-describedby="cap">
+    <svg id="chart" viewBox="0 0 360 172" role="img" aria-label="Success rate against number of agents for two ways of coordinating agents. Warmup falls from 96.5% at 16 agents to 6.3% at 1024, Collaborative Prompting from 64.4% to 9.9%. They cross between 64 and 128 agents."></svg>
+    <figcaption id="cap">Drag to add agents. Warmup wins in a small system and loses in a large one. Circles are what <a href="#tessera">TESSERA</a> predicts from runs with 16 to 64 agents; lines are the real runs. This works because an agent (dark) reads only what is around it, however large the system.</figcaption>
+  </figure>
 </header>
 
 <section>
-  <h2>About</h2>
-  <p>I am a Ph.D. student advised by <a href="https://doudouzhou.github.io/">Doudou Zhou</a>. Before that I received an M.S. in Statistics from NUS and a B.S. in Physics from Fudan University.</p>
-  <p>I work on two topics. The first is <strong>LLM multi-agent systems</strong>: how to predict the performance of a system with a thousand agents from runs with a few dozen, and how to guide agents that organize themselves with a latent space model. The second is <strong>incomplete multi-source data</strong>: hypothesis testing and prediction when entire blocks of variables are missing across sources, motivated by healthcare studies.</p>
-</section>
-
-<section>
   <h2>Publications</h2>
+  <div>
   <p class="key"><sup>*</sup> Alphabetical order &emsp; <sup>#</sup> Equal contribution</p>
   <h3>Theory</h3>
-  <ol class="pubs">
-    <li><span class="t">Pattern-Calibrated Multimodal Prediction under Blockwise Missingness</span>
-      <span class="a">Junhan Yu<sup>*</sup>, <b>Kejian Zhang</b><sup>*</sup>, Doudou Zhou<sup>*</sup>, Guojun Zhu<sup>*</sup></span>
-      <span class="v">Preprint, 2026 <a href="https://arxiv.org/abs/2607.01821">arXiv</a></span></li>
-    <li><span class="t">Two-Sample Testing with Block-Wise Missingness in Multi-Source Data</span>
-      <span class="a"><b>Kejian Zhang</b>, Muxuan Liang, Robert Maile, Doudou Zhou</span>
-      <span class="v">Preprint, 2025 <a href="https://arxiv.org/abs/2508.17411">arXiv</a></span></li>
+  <ol>
+    <li><svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="calib"></svg><div>
+      <span class="t">Pattern-Calibrated Multimodal Prediction under Blockwise Missingness</span>
+      <span class="w">Junhan Yu<sup>*</sup>, <b>Kejian Zhang</b><sup>*</sup>, Doudou Zhou<sup>*</sup>, Guojun Zhu<sup>*</sup></span>
+      <span class="v">Preprint, 2026 <a href="https://arxiv.org/abs/2607.01821">arXiv</a></span></div></li>
+    <li><svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="two"></svg><div>
+      <span class="t">Two-Sample Testing with Block-Wise Missingness in Multi-Source Data</span>
+      <span class="w"><b>Kejian Zhang</b>, Muxuan Liang, Robert Maile, Doudou Zhou</span>
+      <span class="v">Preprint, 2025 <a href="https://arxiv.org/abs/2508.17411">arXiv</a></span></div></li>
   </ol>
   <h3>Methodology</h3>
-  <ol class="pubs">
-    <li><span class="t">TESSERA: Thrifty Evaluation of Scaled-up Multi-Agent Systems via Estimated Responses of Agents</span>
-      <span class="a"><b>Kejian Zhang</b><sup>#</sup>, Zhi Zhang<sup>#</sup>, Guojun Zhu<sup>#</sup>, Doudou Zhou</span>
-      <span class="v">Preprint, 2026</span></li>
-    <li><span class="t">AgentCue: Statistical Summaries for Guiding Decentralized Multi-Agent Self-Organization</span>
-      <span class="a">Guojun Zhu, Xinyou Chen, <b>Kejian Zhang</b>, Sanguo Zhang, Zhi Zhang, Doudou Zhou</span>
-      <span class="v">Preprint, 2026 <a href="https://arxiv.org/abs/2610.16621">arXiv</a></span></li>
-    <li><span class="t">From Hawkes Processes to Attention: Time-Modulated Mechanisms for Event Sequences</span>
-      <span class="a">Xinzi Tan, <b>Kejian Zhang</b>, Junhan Yu, Doudou Zhou</span>
-      <span class="v">AISTATS 2026 <a href="https://arxiv.org/abs/2601.09220">arXiv</a></span></li>
+  <ol>
+    <li id="tessera"><svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="scale"></svg><div>
+      <span class="t">TESSERA: Thrifty Evaluation of Scaled-up Multi-Agent Systems via Estimated Responses of Agents</span>
+      <span class="w"><b>Kejian Zhang</b><sup>#</sup>, Zhi Zhang<sup>#</sup>, Guojun Zhu<sup>#</sup>, Doudou Zhou</span>
+      <span class="v">Preprint, 2026</span></div></li>
+    <li><svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="latent"></svg><div>
+      <span class="t">AgentCue: Statistical Summaries for Guiding Decentralized Multi-Agent Self-Organization</span>
+      <span class="w">Guojun Zhu, Xinyou Chen, <b>Kejian Zhang</b>, Sanguo Zhang, Zhi Zhang, Doudou Zhou</span>
+      <span class="v">Preprint, 2026 <a href="https://arxiv.org/abs/2610.16621">arXiv</a></span></div></li>
+    <li><svg class="th" viewBox="0 0 88 88" aria-hidden="true" data-th="hawkes"></svg><div>
+      <span class="t">From Hawkes Processes to Attention: Time-Modulated Mechanisms for Event Sequences</span>
+      <span class="w">Xinzi Tan, <b>Kejian Zhang</b>, Junhan Yu, Doudou Zhou</span>
+      <span class="v">AISTATS 2026 <a href="https://arxiv.org/abs/2601.09220">arXiv</a></span></div></li>
   </ol>
+  </div>
 </section>
 
 <section>
@@ -117,23 +140,85 @@ footer{margin-top:3.5rem;padding-top:1rem;border-top:1px solid var(--line);font:
 <section>
   <h2>Teaching and awards</h2>
   <dl>
-    <dt>2025 – now</dt><dd>Teaching assistant at NUS for natural language processing courses: DSA4213 (Fall 2025, Fall 2026) and ST5230 (Spring 2026)</dd>
+    <dt>2025 – now</dt><dd>Teaching assistant for natural language processing at NUS: DSA4213 (Fall 2025, Fall 2026), ST5230 (Spring 2026)</dd>
     <dt>2025 – now</dt><dd>NUS Research Scholarship</dd>
   </dl>
 </section>
-
-<footer>Last updated December 2026</footer>
 </main>
 <script>
-// rows are subjects, columns are variables from three sources; "." marks a missing block
-const R=["111111111","111111111","11111....","11111....","111..1111","111..1111","...111111","...111111","111......"];
-const g=document.getElementById("m"),s=12.4,p=4.2;
-R.forEach((r,i)=>[...r].forEach((c,j)=>{
-  const e=document.createElementNS("http://www.w3.org/2000/svg","rect");
-  e.setAttribute("x",p+j*s);e.setAttribute("y",p+i*s);e.setAttribute("width",10.4);e.setAttribute("height",10.4);
-  if(c==="."){e.setAttribute("class","m")}
-  g.appendChild(e);
-}));
+const NS="http://www.w3.org/2000/svg";
+const el=(p,t,a,s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;p.appendChild(e);return e};
+
+/* ---- network: sunflower layout, each agent linked to its three nearest earlier agents (about six links each) ---- */
+const SIZES=[16,32,64,128,256,512,1024],G=Math.PI*(3-Math.sqrt(5)),P=[],L=[];
+for(let i=0;i<1024;i++){const r=Math.sqrt(i+.5);P.push([r*Math.cos(i*G),r*Math.sin(i*G)])}
+for(let i=1;i<1024;i++){const d=[];for(let j=0;j<i;j++)d.push([(P[i][0]-P[j][0])**2+(P[i][1]-P[j][1])**2,j]);
+  d.sort((a,b)=>a[0]-b[0]);d.slice(0,3).forEach(q=>L.push([q[1],i]))}
+const ME=4,cv=document.getElementById("net"),cx=cv.getContext("2d");
+let shown=64,raf=0;
+function draw(n){
+  shown=n;const w=cv.clientWidth,h=cv.clientHeight,q=window.devicePixelRatio||1;
+  if(cv.width!==Math.round(w*q)||cv.height!==Math.round(h*q)){cv.width=Math.round(w*q);cv.height=Math.round(h*q)}
+  const c=getComputedStyle(document.documentElement),V=k=>c.getPropertyValue(k).trim();
+  cx.setTransform(q,0,0,q,0,0);cx.clearRect(0,0,w,h);
+  const m=Math.floor(n),k=(Math.min(w,h)/2-9)/Math.sqrt(n+.5),X=i=>w/2+P[i][0]*k,Y=i=>h/2+P[i][1]*k;
+  const rad=Math.max(1.5,Math.min(5.5,k*.3)),near=new Set();
+  cx.lineWidth=Math.max(.5,Math.min(1.3,k*.09));cx.strokeStyle=V("--edge");cx.beginPath();
+  for(const [a,b] of L){if(b>=m)break;if(a===ME||b===ME){near.add(a===ME?b:a);continue}cx.moveTo(X(a),Y(a));cx.lineTo(X(b),Y(b))}
+  cx.stroke();
+  cx.fillStyle=V("--dot");for(let i=0;i<m;i++){if(i===ME||near.has(i))continue;cx.beginPath();cx.arc(X(i),Y(i),rad,0,7);cx.fill()}
+  cx.strokeStyle=cx.fillStyle=V("--ink");cx.lineWidth=Math.max(1.2,Math.min(2.2,k*.14));cx.beginPath();
+  near.forEach(i=>{cx.moveTo(X(ME),Y(ME));cx.lineTo(X(i),Y(i))});cx.stroke();
+  near.forEach(i=>{cx.beginPath();cx.arc(X(i),Y(i),rad,0,7);cx.fill()});
+  cx.beginPath();cx.arc(X(ME),Y(ME),rad*1.7,0,7);cx.fill();
+}
+function grow(to){
+  cancelAnimationFrame(raf);
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){draw(to);return}
+  const from=shown,t0=performance.now(),D=520;
+  const f=t=>{const u=Math.min(1,(t-t0)/D),e=1-(1-u)**3;draw(Math.exp(Math.log(from)+(Math.log(to)-Math.log(from))*e));if(u<1)raf=requestAnimationFrame(f);else draw(to)};
+  raf=requestAnimationFrame(f);
+}
+
+/* ---- chart: success rates on DecArena in %, from the TESSERA paper ---- */
+const REAL={a:[96.5,74.2,48.2,29.3,17.5,10.6,6.3],b:[64.4,52.8,41.7,33.1,22.9,15.1,9.9]};
+const PRED={a:[30.5,18.3,11.2,6.5],b:[34.9,24.6,15.3,8.6]};
+const ch=document.getElementById("chart"),x=i=>34+i*52,y=v=>146-v*1.32;
+[0,50,100].forEach(v=>{el(ch,"line",{x1:34,x2:346,y1:y(v),y2:y(v),stroke:"var(--line)"});el(ch,"text",{x:28,y:y(v)+4,"text-anchor":"end"},v+"%")});
+const cur=el(ch,"line",{y1:56,y2:y(0),stroke:"var(--soft)","stroke-width":1});
+SIZES.forEach((n,i)=>el(ch,"text",{x:x(i),y:164,"text-anchor":"middle"},n));
+for(const k of ["a","b"]){
+  el(ch,"polyline",{points:REAL[k].map((v,i)=>x(i)+","+y(v)).join(" "),class:"s"+k,"stroke-width":2,"stroke-linejoin":"round"});
+  PRED[k].forEach((v,i)=>el(ch,"circle",{cx:x(i+3),cy:y(v),r:4.2,class:"s"+k,"stroke-width":1.6}));
+}
+el(ch,"text",{x:34,y:7},"Success rate");
+el(ch,"text",{x:300,y:32,"text-anchor":"end",class:"la"},"Warmup");
+el(ch,"text",{x:300,y:48,"text-anchor":"end",class:"lb"},"Collaborative Prompting");
+const ta=el(ch,"text",{class:"la","text-anchor":"end",x:346,y:32}),tb=el(ch,"text",{class:"lb","text-anchor":"end",x:346,y:48});
+
+const s=document.getElementById("s"),o=document.getElementById("o");
+function set(){const i=+s.value;o.textContent=SIZES[i].toLocaleString("en");s.setAttribute("aria-valuetext",SIZES[i]+" agents");
+  cur.setAttribute("x1",x(i));cur.setAttribute("x2",x(i));ta.textContent=REAL.a[i].toFixed(1)+"%";tb.textContent=REAL.b[i].toFixed(1)+"%"}
+s.addEventListener("input",()=>{set();grow(SIZES[+s.value])});
+set();draw(SIZES[+s.value]);
+new ResizeObserver(()=>draw(shown)).observe(cv);
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>draw(shown));
+
+/* ---- one small drawing per paper ---- */
+const grid=(g,R,cls)=>R.forEach((r,i)=>[...r].forEach((c,j)=>el(g,"rect",{x:13.5+j*10.5,y:13.5+i*10.5,width:8,height:8,rx:1,class:c==="."?"sm":cls(i,j)})));
+const TH={
+  calib:g=>grid(g,["111111","111111","111...","111...","..1111","..1111"],(i,j)=>i<2?"fb":"fa"),
+  two:g=>{const N=t=>Math.exp(-t*t/2),C=(m,c)=>{let d="";for(let t=0;t<=64;t+=2)d+=(t?"L":"M")+(12+t)+" "+(64-38*N((t-m)/10));el(g,"path",{d,class:c,"stroke-width":2.4})};
+    el(g,"line",{x1:10,x2:78,y1:66,y2:66,class:"se"});C(22,"sa");C(41,"sb")},
+  scale:g=>{const pts=(n,cx,cy,k,r)=>{for(let i=0;i<n;i++)el(g,"circle",{cx:cx+P[i][0]*k,cy:cy+P[i][1]*k,r,class:i===0?"fb":"fa"})};
+    pts(9,18,64,3.6,1.5);el(g,"path",{d:"M27 55L36 46",class:"se","stroke-width":1.6});pts(120,56,34,2.35,1.05)},
+  latent:g=>{[[24,30],[32,22],[20,20],[30,36],[38,30]].forEach(p=>el(g,"circle",{cx:p[0],cy:p[1],r:3.2,class:"fa"}));[[58,62],[66,54],[52,54],[66,68],[72,60]].forEach(p=>el(g,"circle",{cx:p[0],cy:p[1],r:3.2,class:"fd"}));
+    el(g,"rect",{x:40,y:16,width:7,height:7,class:"fb"});el(g,"rect",{x:50,y:66,width:7,height:7,class:"fb"});
+    el(g,"path",{d:"M12 12V76H76",class:"se","stroke-width":1.2})},
+  hawkes:g=>{const T=[14,22,46,51,56];let d="";for(let t=10;t<=78;t+=.5){let v=3;T.forEach(q=>{if(t>=q)v+=19*Math.exp(-(t-q)/8)});d+=(d?"L":"M")+t+" "+(60-v)}
+    el(g,"path",{d,class:"sa","stroke-width":2});T.forEach(q=>el(g,"line",{x1:q,x2:q,y1:66,y2:75,class:"sb","stroke-width":2.2}));el(g,"line",{x1:10,x2:78,y1:75.5,y2:75.5,class:"se"})}
+};
+document.querySelectorAll("[data-th]").forEach(e=>TH[e.dataset.th](e));
 </script>
 </body>
 </html>
