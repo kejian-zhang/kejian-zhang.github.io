@@ -73,10 +73,6 @@ h3{font:600 1rem/1.4 var(--sans);color:var(--soft);margin:2rem 0 1rem}
 .w b{color:var(--ink);font-weight:600}
 .v{display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.93rem;color:var(--soft)}
 .v .acc{font-weight:600}
-.v:has(.go){align-items:center;margin-top:.35rem}
-.go{display:inline-flex;align-items:center;gap:.45rem;padding:.15rem .8rem;border:1px solid var(--link);border-radius:99px;font-weight:600}
-.go svg{width:.62rem;height:.62rem;fill:currentColor}
-.go:hover{background:var(--link);color:var(--paper);text-decoration:none}
 [hidden]{display:none!important}
 sup{line-height:0;font-size:.72em}
 .nb{white-space:nowrap}
