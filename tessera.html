@@ -12,9 +12,9 @@ document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers
 <link rel="icon" href="favicon.ico?v=2" sizes="32x32">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
-<body>
+<body class="wide">
 <nav class="bar" aria-label="Main"><div>
   <a class="me" href="./"><span lang="en">Kejian Zhang</span><span lang="zh">张克俭</span></a>
   <a href="./#about"><span lang="en">About</span><span lang="zh">关于</span></a>
@@ -25,10 +25,14 @@ document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers
   <button id="lang" type="button"><span lang="en" aria-label="切换到中文">中文</span><span lang="zh" aria-label="Switch to English">EN</span></button>
   <button id="theme" aria-label="Switch between light and dark"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
 </div></nav>
-<main class="sub wide">
+<main class="sub">
+<header>
+<div>
 <h1>TESSERA: Thrifty Evaluation of <span class="nb">Scaled-up</span> <span class="nb">Multi-Agent</span> Systems via Estimated Responses of Agents</h1>
 <p class="role">Kejian Zhang<sup>#</sup>, Zhi Zhang<sup>#</sup>, Guojun Zhu<sup>#</sup>, Doudou Zhou<br><span class="key"><sup>#</sup> <span lang="en">Equal contribution</span><span lang="zh">同等贡献</span></span></p>
+</div>
 <p class="lead"><span lang="en">The best way to coordinate a team of LLM agents can change as the team grows, and trying every way with a thousand agents is expensive. TESSERA records how single agents decide in small runs, fits a rule to those decisions, and replays the large system with the rule in place of the LLM.</span><span lang="zh">多智能体系统的最优协作方式可能随规模而变，而用上千个智能体逐一测试各种方式成本高昂。TESSERA 在小规模运行中记录单个智能体的决策，据此拟合局部规则，再以该规则代替大语言模型，在目标规模下重放整个系统。</span></p>
+</header>
 <figure class="lab">
   <div class="set">
     <fieldset>
@@ -58,14 +62,17 @@ document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers
     </div>
   </div>
 </figure>
-<p class="note"><span lang="en">One task from DecArena, where a tool must be found that only one agent can run. Blue agents work in the field of the tool, and orange ones have been asked. The runs were simulated without calling an LLM: every decision was drawn from the rule that TESSERA fitted to runs with 16 to 64 agents.</span><span lang="zh">图中是 DecArena 的一个任务：找到只有一个智能体能够运行的工具。蓝色智能体与该工具领域相同，橙色智能体已被询问。模拟过程不调用大语言模型：每个决策都从 TESSERA 基于 16 至 64 个智能体的运行所拟合的规则中抽取。</span></p>
+<div class="note">
+<p><span lang="en">One task from DecArena, where a tool must be found that only one agent can run. Blue agents work in the field of the tool, and orange ones have been asked.</span><span lang="zh">图中是 DecArena 的一个任务：找到只有一个智能体能够运行的工具。蓝色智能体与该工具领域相同，橙色智能体已被询问。</span></p>
+<p><span lang="en">The runs were simulated without calling an LLM: every decision was drawn from the rule that TESSERA fitted to runs with 16 to 64 agents.</span><span lang="zh">模拟过程不调用大语言模型：每个决策都从 TESSERA 基于 16 至 64 个智能体的运行所拟合的规则中抽取。</span></p>
+</div>
 </main>
 <footer><a href="./"><span lang="en">Back to homepage</span><span lang="zh">返回主页</span></a></footer>
 <script>
 document.getElementById("lang").addEventListener("click",()=>{const r=document.documentElement,z=r.dataset.lang!=="zh";localStorage.lang=r.dataset.lang=z?"zh":"en";r.lang=z?"zh-CN":"en";document.title=z?document.title.replace("Kejian Zhang","张克俭"):document.title.replace("张克俭","Kejian Zhang")});
 document.getElementById("theme").addEventListener("click",()=>{const r=document.documentElement;localStorage.theme=r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";dispatchEvent(new Event("theme"))});
 </script>
-<script src="tessera-runs.js?v=5"></script>
-<script src="tessera.js?v=5"></script>
+<script src="tessera-runs.js?v=6"></script>
+<script src="tessera.js?v=6"></script>
 </body>
 </html>
