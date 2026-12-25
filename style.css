@@ -93,17 +93,52 @@ footer{margin-top:4rem;padding-top:1.2rem;padding-bottom:2.2rem;color:var(--soft
 /* TESSERA page */
 .sub h1{font-size:2rem;margin-top:3rem;text-wrap:balance}
 .lead{margin-top:1.6rem}
+.wide{max-width:73rem}
+.wide>:not(figure){max-width:46rem;margin-left:auto;margin-right:auto}
 figure{margin:2rem 0 0;background:var(--panel);border-radius:10px;padding:1.4rem 1.5rem}
-.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.8rem;align-items:center}
-canvas{display:block;width:100%;aspect-ratio:1/.95}
+.lab{display:grid;grid-template-columns:19rem minmax(0,1fr);gap:2.2rem}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin:0 0 .5rem;color:var(--soft);font-size:.95rem}
+#designs label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.1rem .6rem;align-items:center;padding:.5rem .6rem;margin:0 -.6rem;border-radius:8px;cursor:pointer;font-size:.97rem;line-height:1.35}
+#designs label:hover{background:var(--paper)}
+#designs label:has(:checked){background:var(--paper);font-weight:600}
+#designs label:has(:focus-visible){outline:2px solid var(--link);outline-offset:1px}
+#designs input{accent-color:var(--link);width:1rem;height:1rem;margin:0;outline:0}
+.dv{font-variant-numeric:tabular-nums;color:var(--soft);font-weight:400;font-size:.9rem}
+.db{display:block;position:relative;height:5px;border-radius:3px;background:var(--line)}
+#designs .db{grid-column:2/-1;margin:.2rem 0}
+.db i{display:block;height:100%;border-radius:3px;background:var(--dot);transition:width .35s}
+label:has(:checked) .db i,#meter{background:var(--b)}
+.db u{position:absolute;top:-4px;width:2px;height:13px;margin-left:-1px;background:var(--ink)}
+#about{margin:.8rem 0 1.3rem;font-size:.92rem;line-height:1.5;min-height:4.5em}
+.hint{margin:0;font-size:.86rem;line-height:1.5;color:var(--soft)}
 .n{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;font-size:.95rem;color:var(--soft)}
 .n output{font:600 1.5rem/1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;margin:.55rem 0 .7rem;accent-color:var(--link);height:1.5rem;cursor:pointer}
-#chart{display:block;width:100%;height:auto;overflow:visible}
-#chart text{font:12px var(--sans);fill:var(--soft)}
-#chart .la{fill:var(--a);font-weight:600}#chart .lb{fill:var(--bt);font-weight:600}
-figcaption{font-size:.92rem;line-height:1.55;color:var(--soft);margin-top:1.1rem}
+canvas{display:block;width:100%;height:min(30rem,62vh)}
+#say{margin:.7rem 0 .5rem;min-height:1.65em;text-align:center}
+#say b{font-weight:600}
+.ctl{display:flex;align-items:center;gap:.35rem}
+.ctl button{display:grid;place-items:center;min-width:2.5rem;height:2.5rem;border-radius:99px;flex:none}
+.ctl button:hover{background:var(--paper)}
+#play{background:var(--ink);color:var(--paper)}#play:hover{background:var(--link)}
+#play .pl{fill:currentColor}#play[data-on="1"] .pl,#play[data-on="0"] .pa{display:none}
+#scrub{display:block;margin:0 0 .5rem}
+.sp{margin-left:.8rem;display:flex;align-items:center;gap:.5rem;font-size:.92rem;color:var(--soft);white-space:nowrap}
+.sp input[type=range]{width:6.5rem;margin:0}
+.sp output{min-width:2.6rem;color:var(--ink);font-variant-numeric:tabular-nums}
+#new,#win{border:1px solid var(--line);padding:0 1rem;font-size:.95rem;white-space:nowrap}
+#new{margin-left:auto}
+.nums{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;margin-top:.9rem;font-size:.92rem;color:var(--soft);font-variant-numeric:tabular-nums}
+.nums b{color:var(--ink);font-weight:600}
+.nums .db{width:11rem;margin-top:.35rem}
+.note{margin-top:1.1rem;font-size:.92rem;line-height:1.55;color:var(--soft)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
+@media (max-width:56rem){
+  .lab{grid-template-columns:1fr;gap:1.6rem}
+  #about{min-height:0}
+}
 @media (max-width:40rem){
   main,.bar>div,footer{padding-left:1.15rem;padding-right:1.15rem}
   .bar>div{gap:.85rem;font-size:.9rem}
@@ -114,7 +149,11 @@ figcaption{font-size:.92rem;line-height:1.55;color:var(--soft);margin-top:1.1rem
   h1{font-size:1.85rem}
   .sub h1{font-size:1.6rem}
   .pubs>li{grid-template-columns:4rem minmax(0,1fr);gap:1rem}
-  .demo{grid-template-columns:1fr}
+  canvas{height:auto;aspect-ratio:1/1.02}
+  #say{min-height:3.3em}
+  .ctl{flex-wrap:wrap;gap:.6rem .35rem}
+  .sp{flex:1 1 calc(100% - 9.6rem);min-width:0}.sp input[type=range]{flex:1;min-width:0}
+  #new,#win{flex:1 0 40%;margin:0;padding:0 .4rem}
   figure{padding:1.1rem 1rem}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
