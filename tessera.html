@@ -7,7 +7,7 @@
 <meta name="description" content="Interactive figure for TESSERA: predicting how well a large LLM multi-agent system works from small runs.">
 <script>
 {const r=document.documentElement,q=new URLSearchParams(location.search).get("lang");if(q==="zh"||q==="en")localStorage.lang=q;
-if(localStorage.lang==="zh"){r.dataset.lang="zh";r.lang="zh-CN"}}
+if(localStorage.lang==="zh"){r.dataset.lang="zh";r.lang="zh-CN";document.title=document.title.replace("Kejian Zhang","张克俭")}}
 document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")</script>
 <link rel="icon" href="favicon.ico?v=2" sizes="32x32">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
@@ -16,7 +16,7 @@ document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers
 </head>
 <body>
 <nav class="bar" aria-label="Main"><div>
-  <a class="me" href="./">Kejian Zhang</a>
+  <a class="me" href="./"><span lang="en">Kejian Zhang</span><span lang="zh">张克俭</span></a>
   <a href="./#about"><span lang="en">About</span><span lang="zh">关于</span></a>
   <a href="./#news"><span lang="en">News</span><span lang="zh">动态</span></a>
   <a href="./#papers"><span lang="en">Papers</span><span lang="zh">论文</span></a>
@@ -41,7 +41,7 @@ document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers
 </main>
 <footer><a href="./"><span lang="en">Back to homepage</span><span lang="zh">返回主页</span></a></footer>
 <script>
-document.getElementById("lang").addEventListener("click",()=>{const r=document.documentElement,z=r.dataset.lang!=="zh";localStorage.lang=r.dataset.lang=z?"zh":"en";r.lang=z?"zh-CN":"en"});
+document.getElementById("lang").addEventListener("click",()=>{const r=document.documentElement,z=r.dataset.lang!=="zh";localStorage.lang=r.dataset.lang=z?"zh":"en";r.lang=z?"zh-CN":"en";document.title=z?document.title.replace("Kejian Zhang","张克俭"):document.title.replace("张克俭","Kejian Zhang")});
 document.getElementById("theme").addEventListener("click",()=>{const r=document.documentElement;localStorage.theme=r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";dispatchEvent(new Event("theme"))});
 const NS="http://www.w3.org/2000/svg";
 const el=(p,t,a,s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;p.appendChild(e);return e};

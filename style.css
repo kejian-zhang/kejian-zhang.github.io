@@ -13,6 +13,8 @@
 *{box-sizing:border-box}
 :root[data-lang=en] [lang=zh],:root[data-lang=zh] [lang=en]{display:none!important}
 :root[data-lang=zh] h2{font-family:var(--sans);font-size:1.4rem}
+:root[data-lang=zh] :is(.hi h1,.me){font-family:var(--sans)}
+h1 small{font:400 1.25rem var(--serif);color:var(--soft);letter-spacing:0;margin-left:.3rem;white-space:nowrap}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:4.5rem}
 body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 var(--sans)}
 a{color:var(--link);text-decoration:none}
