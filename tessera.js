@@ -96,7 +96,7 @@ function restart(auto){build();at=0;last=0;setPlay(auto&&!still.matches);if(!pla
 function paint(){
   const w=cv.clientWidth,h=cv.clientHeight,q=window.devicePixelRatio||1;if(!w)return;
   if(cv.width!==Math.round(w*q)||cv.height!==Math.round(h*q)){cv.width=Math.round(w*q);cv.height=Math.round(h*q)}
-  const css=getComputedStyle(document.documentElement),V=k=>css.getPropertyValue(k).trim(),ink=V("--ink"),soft=V("--soft"),hot=V("--b"),blue=V("--a"),bg=V("--panel");
+  const css=getComputedStyle(document.documentElement),V=k=>css.getPropertyValue(k).trim(),ink=V("--ink"),soft=V("--soft"),hot=V("--b"),own=V("--a"),bg=V("--panel");
   cx.setTransform(q,0,0,q,0,0);cx.clearRect(0,0,w,h);
   const R=Math.min(w,h)/2-14,RX=Math.min(w/2-14,R*1.55),X=i=>w/2+P[i][0]*RX,Y=i=>h/2+P[i][1]*R,rad=Math.max(1.5,Math.min(6,R*(W.n>300?.48:.7)/Math.sqrt(W.n))),
     k=Math.min(F.length-1,Math.floor(at)),u=playing||at%1?at-k:1,f=F[k];
@@ -105,7 +105,7 @@ function paint(){
   for(let i=0;i<=k;i++){(F[i].cut||[]).forEach(()=>{const s=stack.pop();if(s)tried.push(s)});for(const e of F[i].ev){
     if(e.t==="ask"){if(i<k||u>=1)seen.add(e.b);if(e.r)tried.push(e);else stack.push(e)}
     else if((e.t==="decline"||e.t==="stop")&&e.b>=0){const s=stack.pop();if(s&&(i<k||u>=1))tried.push(s);else if(s)home.push([s,hot,false])}
-    else if(e.t==="return"){const s=stack.pop();if(s)home.push([s,blue,i<k||u>=1])}
+    else if(e.t==="return"){const s=stack.pop();if(s)home.push([s,own,i<k||u>=1])}
     else if(e.t==="found")found=true}}
   /* rings and links */
   cx.lineWidth=1;cx.strokeStyle=V("--line");for(let i=1;i<=K;i++){cx.beginPath();cx.ellipse(w/2,h/2,edgeR[i]*RX,edgeR[i]*R,0,0,7);cx.stroke()}
@@ -115,22 +115,22 @@ function paint(){
   const now=f.ev[0]&&!f.r?f.ev[0].a:f.t==="start"?T.entry:-1;if(now>=0)W.adj[now].forEach(j=>line(now,j,soft,1.1,.75));
   tried.forEach(e=>line(e.a,e.b,hot,1.4,e.r===f.r&&e.r?.7:.38,e.r&&e.r===f.r?u:1));
   stack.forEach((e,i)=>line(e.a,e.b,hot,2.6,1,f.t==="ask"&&i===stack.length-1?u:1));
-  home.forEach(([e,c,done],i)=>{line(e.a,e.b,hot,2.6,done?0:1);line(e.b,e.a,c,2.6,c===blue?1:0,done?1:u)});
+  home.forEach(([e,c,done],i)=>{line(e.a,e.b,hot,2.6,done?0:1);line(e.b,e.a,c,2.6,c===own?1:0,done?1:u)});
   /* agents */
   const dot=(i,r,c)=>{cx.fillStyle=c;cx.beginPath();cx.arc(X(i),Y(i),r,0,7);cx.fill()};
-  for(let i=0;i<W.n;i++)if(!seen.has(i)&&i!==T.holder){if(W.label[i]===T.f){cx.globalAlpha=.8;dot(i,rad,blue);cx.globalAlpha=1}else dot(i,rad,V("--dot"))}
+  for(let i=0;i<W.n;i++)if(!seen.has(i)&&i!==T.holder){if(W.label[i]===T.f){cx.globalAlpha=.8;dot(i,rad,V("--f"));cx.globalAlpha=1}else dot(i,rad,V("--dot"))}
   seen.forEach(i=>{if(i!==T.holder&&i!==T.entry)dot(i,rad*1.25,hot)});
-  const s=Math.max(5,rad*1.35);cx.fillStyle=blue;cx.strokeStyle=bg;cx.lineWidth=2;
+  const s=Math.max(5,rad*1.35);cx.fillStyle=own;cx.strokeStyle=bg;cx.lineWidth=2;
   cx.beginPath();cx.rect(X(T.holder)-s,Y(T.holder)-s,2*s,2*s);cx.fill();cx.stroke();
-  if(found){cx.strokeStyle=blue;cx.lineWidth=2;cx.beginPath();cx.arc(X(T.holder),Y(T.holder),s*2.1,0,7);cx.stroke()}
+  if(found){cx.strokeStyle=own;cx.lineWidth=2;cx.beginPath();cx.arc(X(T.holder),Y(T.holder),s*2.1,0,7);cx.stroke()}
   cx.beginPath();cx.arc(X(T.entry),Y(T.entry),Math.max(5,rad*1.35),0,7);cx.fillStyle=ink;cx.strokeStyle=bg;cx.lineWidth=2;cx.fill();cx.stroke();
   /* the moving request or answer */
   if(u<1){const go=(a,b,c)=>{const x=X(a)+(X(b)-X(a))*u,y=Y(a)+(Y(b)-Y(a))*u;cx.beginPath();cx.arc(x,y,Math.max(4,rad*.95),0,7);cx.fillStyle=c;cx.strokeStyle=bg;cx.lineWidth=2;cx.fill();cx.stroke()};
-    f.ev.forEach(e=>{if(e.t==="ask")go(e.a,e.b,hot);else if(e.b>=0&&(e.t==="decline"||e.t==="stop"))go(e.a,e.b,soft);else if(e.t==="return")go(e.a,e.b,blue)})}
+    f.ev.forEach(e=>{if(e.t==="ask")go(e.a,e.b,hot);else if(e.b>=0&&(e.t==="decline"||e.t==="stop"))go(e.a,e.b,soft);else if(e.t==="return")go(e.a,e.b,own)})}
   /* names */
   cx.font="600 12.5px "+V("--sans");cx.lineJoin="round";const zh=document.documentElement.dataset.lang==="zh";
   const tag=(i,t,c)=>{const tw=cx.measureText(t).width,x=Math.max(tw/2+3,Math.min(w-tw/2-3,X(i))),y=Y(i)+(Y(i)>h/2-1&&Y(i)<h-30?22:-13);cx.textAlign="center";cx.strokeStyle=bg;cx.lineWidth=5;cx.strokeText(t,x,y);cx.fillStyle=c;cx.fillText(t,x,y)};
-  tag(T.holder,zh?"工具持有者":"tool owner",blue);tag(T.entry,zh?"起点":"start",ink);
+  tag(T.holder,zh?"工具持有者":"tool owner",own);tag(T.entry,zh?"起点":"start",ink);
 }
 
 /* ---- words ---- */

@@ -1,13 +1,13 @@
 :root{
-  --paper:#fdfcfa; --panel:#f4f1ec; --ink:#23262b; --soft:#666b73; --line:#e4dfd7;
-  --link:#1d5a9e; --a:#1f5fa8; --b:#c2571a; --bt:#a94812; --dot:#93a9c4; --edge:#d3dbe5;
+  --paper:#fdfcfa; --panel:#f2f5f9; --ink:#23262b; --soft:#666b73; --line:#dde2e9;
+  --link:#1d5a9e; --a:#0f8a72; --b:#1d5a9e; --f:#79aee8; --dot:#c3cad3; --edge:#dbe1e8;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   --sans:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
   color-scheme:light;
 }
 :root[data-theme=dark]{
   --paper:#17181b; --panel:#212327; --ink:#e9e7e3; --soft:#a3a5aa; --line:#34363b;
-  --link:#7fb0ec; --a:#5b9bea; --b:#d9762f; --bt:#e68c4b; --dot:#6d86a5; --edge:#343c47;
+  --link:#7fb0ec; --a:#45c4a8; --b:#7fb0ec; --f:#41699a; --dot:#4b525d; --edge:#313843;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -102,9 +102,13 @@ legend{padding:0;margin:0 0 .5rem;color:var(--soft);font-size:.95rem}
 .dv{font-variant-numeric:tabular-nums;color:var(--soft);font-weight:400;font-size:.9rem}
 .db{display:block;position:relative;height:5px;border-radius:3px;background:var(--line)}
 #designs .db{grid-column:2/-1;margin:.2rem 0}
-.db i{display:block;height:100%;border-radius:3px;background:var(--dot);transition:width .35s}
+.db i{display:block;height:100%;border-radius:3px;background:var(--f);transition:width .35s}
 label:has(:checked) .db i,#meter{background:var(--b)}
 .db u{position:absolute;top:-4px;width:2px;height:13px;margin-left:-1px;background:var(--ink)}
+.cols{display:block;margin-top:.5rem}
+.cols i{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.4rem;background:var(--f)}
+.cols>span{margin-right:1.2rem;white-space:nowrap}
+.cols .q{background:var(--b)}.cols .o{background:var(--a);border-radius:0}
 .set #about{margin:.8rem 0 1.3rem;font-size:.92rem;line-height:1.5;min-height:4.5em}
 .hint{margin:0;font-size:.86rem;line-height:1.5;color:var(--soft)}
 .flip{margin:1rem 0 0;padding-top:1rem;border-top:1px solid var(--line);font-size:.92rem;line-height:1.5}

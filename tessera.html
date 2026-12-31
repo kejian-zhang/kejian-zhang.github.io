@@ -18,10 +18,10 @@
 {const r=document.documentElement,q=new URLSearchParams(location.search).get("lang");if(q==="zh"||q==="en")localStorage.lang=q;
 if(localStorage.lang==="zh"){r.dataset.lang="zh";r.lang="zh-CN";document.title=document.title.replace("Interactive Simulation","交互模拟")}}
 document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")</script>
-<link rel="icon" href="favicon.ico?v=2" sizes="32x32">
-<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="icon" href="favicon.ico?v=3" sizes="32x32">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body class="wide">
 <nav class="bar" aria-label="Main"><div>
@@ -73,7 +73,8 @@ document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers
   </div>
 </figure>
 <div class="note">
-<p><span lang="en">One task from DecArena, where a tool must be found that only one agent can run. Blue agents work in the field of the tool, and orange ones have been asked.</span><span lang="zh">图中是 DecArena 的一个任务：找到只有一个智能体能够运行的工具。蓝色智能体与该工具领域相同，橙色智能体已被询问。</span></p>
+<p><span lang="en">One task from DecArena, where a tool must be found that only one agent can run.</span><span lang="zh">图中是 DecArena 的一个任务：找到只有一个智能体能够运行的工具。</span>
+<span class="cols"><span><i></i><span lang="en">Same field as the tool</span><span lang="zh">与工具领域相同</span></span> <span><i class="q"></i><span lang="en">Asked</span><span lang="zh">已被询问</span></span> <span><i class="o"></i><span lang="en">Tool owner</span><span lang="zh">工具持有者</span></span></span></p>
 <p><span lang="en">The runs were simulated without calling an LLM: every decision was drawn from the rule that TESSERA fitted to runs with 16 to 64 agents.</span><span lang="zh">模拟过程不调用大语言模型：每个决策都从 TESSERA 基于 16 至 64 个智能体的运行所拟合的规则中抽取。</span></p>
 </div>
 </main>
@@ -83,6 +84,6 @@ document.getElementById("lang").addEventListener("click",()=>{const r=document.d
 document.getElementById("theme").addEventListener("click",()=>{const r=document.documentElement;localStorage.theme=r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";dispatchEvent(new Event("theme"))});
 </script>
 <script src="tessera-runs.js?v=7"></script>
-<script src="tessera.js?v=7"></script>
+<script src="tessera.js?v=8"></script>
 </body>
 </html>
