@@ -76,9 +76,14 @@ sup{line-height:0;font-size:.72em}
 .nb{white-space:nowrap}
 
 footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;width:calc(100% - 3rem);max-width:46rem;margin:4rem auto 0;padding:1rem 0 1.6rem;border-top:1px solid var(--line);color:var(--soft);font-size:.88rem}
-footer>a:not(:first-child){justify-self:end}
-.visits{grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:.55rem;margin-top:.3rem;padding:.3rem .95rem;border:1px solid var(--line);border-radius:99px;white-space:nowrap}
-.visits::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--link)}
+footer>a:not(:first-child,.map){justify-self:end}
+.map,.visits{grid-column:1/-1;justify-self:center}
+.map{width:min(23rem,100%);margin-top:.8rem}
+/* the map image has zoom buttons that do nothing here: cut that corner off */
+.map img{display:block;width:100%;height:auto;mix-blend-mode:multiply;clip-path:polygon(0 0,100% 0,100% 100%,7% 100%,7% 76%,0 76%)}
+[data-theme=dark] .map img{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+.visits{display:flex;align-items:center;gap:.5rem;white-space:nowrap}
+.map:not([hidden])+.visits{margin-top:-.8rem}
 .visits b{color:var(--link);font-weight:600;font-variant-numeric:tabular-nums}
 .visits .since{padding-left:.6rem;border-left:1px solid var(--line)}
 

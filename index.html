@@ -21,7 +21,7 @@ document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers
 <link rel="icon" href="favicon.ico?v=3" sizes="32x32">
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <nav class="bar" aria-label="Main"><div>
@@ -80,6 +80,7 @@ document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers
 </section>
 </main>
 <footer><span>© <span id="year">2026</span> Kejian Zhang<br><span lang="en">Last updated December 2026</span><span lang="zh">最后更新：2026年12月</span></span><ul class="links"><li><a href="mailto:kejianzhang@u.nus.edu" title="Email" aria-label="Email"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.500 7"/></svg></a></li><li><a href="https://scholar.google.com/citations?user=I1EjaxIAAAAJ&amp;hl=en" title="Google Scholar" aria-label="Google Scholar" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2 9.500l10 5.500 10-5.500z"/><path d="M6 12v5c0 1.500 2.700 3 6 3s6-1.500 6-3v-5M22 9.500V15"/></svg></a></li><li><a href="https://www.linkedin.com/in/kejian-zhang-41151a317/" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.500v.01M12 17v-6M12 13.500c0-3.300 4.500-3.300 4.500 0V17"/></svg></a></li></ul><a href="#about"><span lang="en">Back to top</span><span lang="zh">回到顶部</span></a>
+<a class="map" id="map" href="https://mapmyvisitors.com/" target="_blank" rel="noopener" hidden><img alt="World map of where visitors come from" width="640" height="314"></a>
 <div class="visits" id="visits" hidden><span lang="en">Total visits</span><span lang="zh">总访问量</span> <b></b> <span class="since"><span lang="en">Since Dec 2026</span><span lang="zh">自2026年12月起</span></span></div></footer>
 <script>
 document.getElementById("lang").addEventListener("click",()=>{const r=document.documentElement,z=r.dataset.lang!=="zh";localStorage.lang=r.dataset.lang=z?"zh":"en";r.lang=z?"zh-CN":"en";document.title=z?document.title.replace("Kejian Zhang | Homepage","张克俭 | 个人主页"):document.title.replace("张克俭 | 个人主页","Kejian Zhang | Homepage")});
@@ -89,6 +90,9 @@ document.getElementById("year").textContent=new Date().getFullYear();
 {const live=location.hostname==="kejian-zhang.github.io",hit=live&&!sessionStorage.seen;
 fetch("https://abacus.jasoncameron.dev/"+(hit?"hit":"get")+"/kejian-zhang.github.io/visits",{referrerPolicy:"no-referrer"}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(hit)sessionStorage.seen=1;
 const v=document.getElementById("visits");v.querySelector("b").textContent=d.value.toLocaleString("en");v.hidden=false}).catch(()=>{})}
+/* visitor map: a plain image, no outside script; each load counts, so only on the public site */
+if(location.hostname==="kejian-zhang.github.io"){const m=document.getElementById("map"),i=m.firstChild;i.onload=()=>m.hidden=false;
+i.src="https://mapmyvisitors.com/map.png?d=GOA_6JzIMTrr4H14sTnEJH3PRGVWb6veigOX8neHwAY&cl=c9d3df&co=ffffff&w=640&t=n"}
 /* mark the current section in the bar */
 const S=[...document.querySelectorAll("main>section")],A=S.map(s=>document.querySelector('.bar a[href="#'+s.id+'"]'));
 let want=-1; // at the end of the page the clicked section wins over the last one
